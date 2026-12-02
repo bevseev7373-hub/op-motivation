@@ -97,14 +97,16 @@ td input{width:76px;font:700 16px "Manrope",sans-serif;text-align:right;padding:
 .track .l6,.track .l7{position:absolute;top:-4px;bottom:-4px;width:0;border-left:2px dashed var(--muted)}
 .scroll{overflow-x:auto}
 .ctab{margin-top:18px}.ctab td.dn{color:var(--ok)}.ctab td.up{color:var(--bad)}.ctab small{display:block;font-size:12px;font-weight:600}
-.ctab th{white-space:nowrap}
+.ctab th{white-space:nowrap}.ctab th:first-child,.ctab td:first-child{position:sticky;left:0;background:var(--card);z-index:1;white-space:normal;min-width:9em}
+.swipe{display:none;font-size:13px;color:var(--muted);margin-top:14px}
+@media(max-width:600px){.swipe{display:block}.ctab td:first-child,.ctab th:first-child{min-width:7.5em;box-shadow:6px 0 6px -6px rgba(0,0,0,.25)}}
 .empty{margin-top:14px;padding:16px;border:1.5px dashed var(--line);border-radius:18px;color:var(--muted);font-size:14.5px}
 .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:999px;font-weight:800;opacity:0;pointer-events:none;transition:.25s;z-index:9}
 .toast.show{opacity:1;transform:translateX(-50%)}
 .toast button{margin-left:10px;min-height:32px;border-color:var(--bg);color:var(--bg)}
 textarea{width:100%;min-height:220px;margin-top:12px;font:14px/1.5 "Manrope",sans-serif;padding:12px;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
 @media(max-width:900px){.grid,.split{grid-template-columns:minmax(0,1fr)}.res{position:static;order:-1}}
-@media(max-width:600px){.hc{font-size:0;min-height:30px}.cr{grid-template-columns:minmax(0,6.5em) minmax(0,1fr) 3.6em;gap:8px}.ax{font-size:11px}}
+@media(max-width:600px){.hc{font-size:0;min-height:36px}.cr{grid-template-columns:minmax(0,6.5em) minmax(0,1fr) 3.6em;gap:8px}.ax{font-size:11px}}
 @media(max-width:520px){.kpis{grid-template-columns:minmax(0,1fr)}td input{width:62px}}
 @media(prefers-reduced-motion:reduce){.meter .mk,.stackbar div,.toast{transition:none}}
 </style></head><body>
@@ -201,7 +203,7 @@ textarea{width:100%;min-height:220px;margin-top:12px;font:14px/1.5 "Manrope",san
  <div class="save"><input id="vname" maxlength="40" placeholder="Например: оклад 20 тыс., 14 МОПов" aria-label="Название варианта"><button class="main" id="vsave">Сохранить вариант</button></div>
  <div class="chips" id="chips"></div>
  <div class="cmp" id="cmp"></div>
- <div class="scroll"><table class="ctab" id="ctab"></table></div>
+ <p class="swipe" id="swipe" hidden>Таблицу можно листать вбок →</p><div class="scroll"><table class="ctab" id="ctab"></table></div>
 </section>
 </div>
 <div class="toast" id="toast" role="status"></div>
@@ -293,8 +295,8 @@ function variants(){
  $('chips').querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{S=clone(V[+b.dataset.l].s);off();sync();upd();toast('Вариант «'+V[+b.dataset.l].name+'» загружен в расчёт')});
  $('chips').querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{const i=+b.dataset.d;lastDel={i,v:V[i]};V.splice(i,1);saveV();upd();toast('Вариант удалён',true)});
  const rows=[{name:'Сейчас',s:S,now:true},...V],cs=rows.map(r=>calc(r.s));
- if(!V.length){$('cmp').innerHTML='<div class="empty">Пока нет сохранённых вариантов. Сохрани текущий расчёт, поменяй ползунки — и здесь появятся полосы ФОТ рядом друг с другом и таблица отличий.</div>';$('ctab').innerHTML='';return}
- const scale=Math.max(10,...cs.map(c=>c.pct+.5));
+ if(!V.length){$('cmp').innerHTML='<div class="empty">Пока нет сохранённых вариантов. Сохрани текущий расчёт, поменяй ползунки — и здесь появятся полосы ФОТ рядом друг с другом и таблица отличий.</div>';$('ctab').innerHTML='';$('swipe').hidden=true;return}
+ const scale=Math.max(8,...cs.map(c=>c.pct+.5));$('swipe').hidden=false;
  $('cmp').innerHTML=rows.map((r,i)=>`<div class="cr"><span class="nm" title="${esc(r.name)}">${esc(r.name)}</span><div class="track"><div class="sb" style="width:100%">${stackHTML(cs[i],scale)}</div><span class="l6" style="left:${6/scale*100}%"></span><span class="l7" style="left:${7/scale*100}%"></span></div><span class="pc" style="color:${cs[i].pct>7?'var(--bad)':cs[i].pct>=6?'var(--ok)':'var(--acc)'}">${nf(cs[i].pct,1)}%</span></div>`).join('')+
   `<p class="muted sm">Пунктир — границы коридора 6% и 7%. Цвета полос — как в разбивке наверху.</p>`;
  const R=[
