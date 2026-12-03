@@ -116,6 +116,7 @@ textarea{width:100%;min-height:220px;margin-top:12px;font:14px/1.5 "Manrope",san
 .solve{background:var(--acc-t);border-radius:18px;padding:16px;margin-top:16px}
 .solve .num{font-size:clamp(24px,4vw,30px);color:var(--acc);display:block;margin:4px 0}
 .solve p{font-size:14.5px}
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.seg button{min-height:40px;padding:0 14px}
 .sub{font:800 15px "Manrope",sans-serif;margin:18px 0 0}
 @media(max-width:900px){.grid,.split{grid-template-columns:minmax(0,1fr)}.res{position:static;order:-1}}
 @media(max-width:600px){.hc{font-size:0;min-height:36px}.cr{grid-template-columns:minmax(0,6.5em) minmax(0,1fr) 3.6em;gap:8px}.ax{font-size:11px}}
@@ -154,7 +155,7 @@ textarea{width:100%;min-height:220px;margin-top:12px;font:14px/1.5 "Manrope",san
   <h2>Доход МОПа по когортам за дек–янв</h2>
   <div class="row"><label for="plan">Личный план МОПа за дек–янв</label><output id="o_plan"></output><input type="range" id="plan" min="0.5" max="6" step="0.1"><span class="hint" id="planhint"></span></div>
   <table><thead><tr><th>Когорта</th><th>Выполнение</th><th>Ставка</th><th>Доход</th></tr></thead><tbody id="coh"></tbody></table>
-  <p class="muted sm" style="margin-top:8px">Доход = оклады за декабрь и январь + ставка × план × выполнение (середина диапазона).</p>
+  <p class="muted sm" style="margin-top:8px">Доход = оклады за декабрь и январь (если выполнен порог) + ставка × план × выполнение (середина диапазона).</p>
  </div>
 </div>
 
@@ -172,7 +173,10 @@ textarea{width:100%;min-height:220px;margin-top:12px;font:14px/1.5 "Manrope",san
   <div class="row"><label for="n1">МОПов в декабре</label><output id="o_n1"></output><input type="range" id="n1" min="2" max="30" step="1"></div>
   <div class="row"><label for="n2">МОПов в январе</label><output id="o_n2"></output><input type="range" id="n2" min="2" max="30" step="1"></div>
   <div class="row"><label for="fx1">Оклад МОПа за декабрь</label><output id="o_fx1"></output><input type="range" id="fx1" min="0" max="60000" step="500"></div>
-  <div class="row"><label for="fx2">Оклад МОПа за январь</label><output id="o_fx2"></output><input type="range" id="fx2" min="0" max="60000" step="500"><span class="hint" id="fundhint"></span></div>
+  <div class="row"><label for="fx2">Оклад МОПа за январь</label><output id="o_fx2"></output><input type="range" id="fx2" min="0" max="60000" step="500"></div>
+  <p class="sub">Оклад платится, если личный план выполнен</p>
+  <div class="seg" id="okseg"><button data-t="0">в любом случае</button><button data-t="61">от 61%</button><button data-t="81">от 81%</button><button data-t="101">от 101%</button></div>
+  <p class="hint muted sm" id="fundhint" style="margin-top:8px"></p>
   <p class="sub">Какой оклад можно дать, чтобы не улететь</p>
   <div class="row"><label for="tgt">Потолок ФОТ ОП</label><output id="o_tgt"></output><input type="range" id="tgt" min="5.5" max="7" step="0.1"></div>
   <div class="row"><label for="rmin">Худший сценарий выручки</label><output id="o_rmin"></output><input type="range" id="rmin" min="10" max="40" step="1"><span class="hint">Подбор проверяет всю вилку от худшего до лучшего сценария и берёт самую тяжёлую точку</span></div>
@@ -241,7 +245,7 @@ textarea{width:100%;min-height:220px;margin-top:12px;font:14px/1.5 "Manrope",san
 <script>
 {
 const TH=[0,61,81,101,121],MID=[50,70,90,110,130],LBL=['до 60%','61–80%','81–100%','101–120%','121%+'];
-const BASE={rev:40.5,auto:30,tplan:40.5,rr:[1.5,1.75,2,2.5,3],mr:[1.5,2.5,3.5,4.5,5],ms:[10,25,30,20,15],fx1:15000,fx2:10000,n1:12,n2:12,okk:50000,okm:1.5,bon:0.25,plan:2.4,tgt:6.5,rmin:20,rmax:50,split:60};
+const BASE={rev:40.5,auto:30,tplan:40.5,rr:[1.5,1.75,2,2.5,3],mr:[1.5,2.5,3.5,4.5,5],ms:[10,25,30,20,15],fx1:15000,fx2:10000,n1:12,n2:12,okk:50000,okm:1.5,bon:0.25,plan:2.4,tgt:6.5,rmin:20,rmax:50,split:60,okThr:61};
 const MODELS={wide:{rr:[1.5,1.75,2,2.5,3],mr:[1.5,2.5,3.5,4.5,5]},mid:{rr:[1.75,1.75,2,2.25,2.25],mr:[3,3,3.5,4,4]},flat:{rr:[2,2,2,2,2],mr:[3.5,3.5,3.5,3.5,3.5]}};
 const PRE={base:{},min:{rev:31.2},max:{rev:51.8},sup:{rev:67.6},caps:{rr:[3,3,3,3,3],mr:[5,5,5,5,5]}};
 const XS=[20,25,30,35,40,45,50,55,60,65,70],YS=[5,4.5,4,3.5,3,2.5,2,1.5];
@@ -257,13 +261,14 @@ function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 function loadV(){try{const v=JSON.parse(localStorage.getItem(VKEY)||'[]');if(Array.isArray(v))return v.filter(x=>x&&x.s).map(x=>({name:String(x.name||'Вариант'),s:Object.assign(clone(BASE),x.s)}))}catch(e){}return[]}
 function saveV(){try{localStorage.setItem(VKEY,JSON.stringify(V))}catch(e){}}
 function grade(f,rr){let r=rr[0];TH.forEach((t,i)=>{if(f>=t)r=rr[i]});return r}
+function elig(p){const ss=p.ms.reduce((a,b)=>a+b,0)||1;return p.ms.reduce((a,s,i)=>a+(TH[i]>=p.okThr?s:0),0)/ss}
 function wRate(p){const ss=p.ms.reduce((a,b)=>a+b,0)||1;return p.ms.reduce((a,s,i)=>a+s*p.mr[i],0)/ss}
 function calc(p,revM,mwO){
  const r=revM??p.rev,rev=r*1e6,cash=rev*(1-p.auto/100),ful=r/p.tplan*100,gr=grade(ful,p.rr),mw=mwO??wRate(p);
  const items=[
   ['РОП (Богдан)',rev*gr/100,'var(--acc)'],
   ['МОПы: % от кассы',cash*mw/100,'var(--deep)'],
-  ['МОПы: оклады',p.n1*p.fx1+p.n2*p.fx2,'light-dark(#8a8f9e,#6b7088)'],
+  ['МОПы: оклады',(p.n1*p.fx1+p.n2*p.fx2)*elig(p),'light-dark(#8a8f9e,#6b7088)'],
   ['ОКК',p.okk*p.okm,'light-dark(#c9cddc,#3d4257)'],
   ['Бонусы и премии',rev*p.bon/100,'var(--warm)']];
  const tot=items.reduce((a,b)=>a+b[1],0),mops=Math.max(p.n1,p.n2);
@@ -346,7 +351,7 @@ function variants(){
 function solve(){
  const p=Object.assign({},S,{fx1:0,fx2:0});let best=Infinity,at=S.rmin;
  for(let r=S.rmin;r<=Math.max(S.rmin,S.rmax)+1e-9;r+=0.5){const c=calc(p,r),room=S.tgt/100*c.rev-c.tot;if(room<best){best=room;at=r}}
- const k=S.split/100,X=best/(S.n1*k+S.n2*(1-k)),d=Math.floor(X*k/500)*500,j=Math.floor(X*(1-k)/500)*500;
+ const e=elig(S)||1e-9,k=S.split/100,X=best/((S.n1*k+S.n2*(1-k))*e),d=Math.floor(X*k/500)*500,j=Math.floor(X*(1-k)/500)*500;
  return{fund:best,at,d,j,per:d+j};
 }
 function report(){
@@ -358,7 +363,7 @@ function report(){
  ...c.items.map(i=>`• ${i[0]}: ${nf(i[1]/c.rev*100,2)}% — ${tys(i[1])}`),'',
  `РОП: ставки ${S.rr.map(x=>nf(x,2)).join(' / ')}%, грейд ${nf(c.gr,2)}% при выполнении ${nf(c.ful,0)}% → ${tys(c.items[0][1])}`,
  `МОП: ставки ${S.mr.map(x=>nf(x,1)).join(' / ')}% по порогам до 60 / 61 / 81 / 101 / 121%, средняя ${nf(c.mw,2)}%`,
- `МОПов ${S.n1} в декабре и ${S.n2} в январе, оклад ${tys(S.fx1)} + ${tys(S.fx2)}; средний доход МОПа ${tys(c.mop)}`,
+ `МОПов ${S.n1} в декабре и ${S.n2} в январе, оклад ${tys(S.fx1)} + ${tys(S.fx2)}`+(S.okThr?` — только при выполнении личного плана от ${S.okThr}% (${nf(elig(S)*100,0)}% команды)`:' — всем')+`; средний доход МОПа ${tys(c.mop)}`,
  `ОКК ${tys(S.okk)} в месяц × ${nf(S.okm,1)} мес.; бонусы и премии ${nf(S.bon,2)}% выручки`];
  if(V.length){lines.push('','Варианты:');V.forEach(v=>{const k=calc(v.s);lines.push(`— ${v.name}: ФОТ ${nf(k.pct,1)}% (${mln2(k.tot)}) при выручке ${nf(v.s.rev,1)} млн; РОП ${tys(k.items[0][1])}, МОП в среднем ${tys(k.mop)}`)})}
  return lines.join('\n');
@@ -384,16 +389,18 @@ function upd(){
  $('chkM').className='chk'+(sm!==100||Math.max(...S.mr)>5?' bad':'');
  $('planhint').textContent=`Касса через ОП ÷ МОПов = ${nf(c.cash/1e6/Math.max(S.n1,S.n2),2)} млн на человека`;
  const fixPer=S.fx1+S.fx2;
- $('coh').innerHTML=MID.map((m,i)=>`<tr><td>${LBL[i]}</td><td>${m}%</td><td>${nf(S.mr[i],1)}%</td><td><b>${tys(fixPer+S.mr[i]/100*S.plan*1e6*m/100)}</b></td></tr>`).join('');
+ $('coh').innerHTML=MID.map((m,i)=>`<tr><td>${LBL[i]}</td><td>${m}%</td><td>${nf(S.mr[i],1)}%</td><td><b>${tys((TH[i]>=S.okThr?fixPer:0)+S.mr[i]/100*S.plan*1e6*m/100)}</b>${TH[i]>=S.okThr?'':'<small style="display:block;font-size:12px;color:var(--muted)">без оклада</small>'}</td></tr>`).join('');
  $('band').style.width=Math.max(0,(S.tgt-6)*10)+'%';
  const sc=p=>p<6?'var(--h0)':p<=S.tgt?'var(--h2)':p<=7?'var(--h3)':'var(--h5)';
  $('stress').innerHTML=[20,30,40,50,60].map(r=>{const p=calc(S,r).pct;return`<div style="background:${sc(p)}"><small>${r} млн</small><b>${nf(p,1)}%</b></div>`}).join('');
  const fund=n=>n.toLocaleString('ru-RU');
- $('fundhint').textContent=`Окладный фонд: ${S.n1} × ${fund(S.fx1)} + ${S.n2} × ${fund(S.fx2)} = ${tys(S.n1*S.fx1+S.n2*S.fx2)}`;
+ const el=elig(S),full=S.n1*S.fx1+S.n2*S.fx2;
+ $('fundhint').innerHTML=S.okThr?`Оклад получат <b>${nf(el*100,0)}% команды</b> — те, кто выполнил личный план от ${S.okThr}% (по долям из таблицы МОПов). Окладный фонд: ${tys(full)} если всем, <b>${tys(full*el)}</b> с условием.`:`Оклад получают все. Окладный фонд: ${S.n1} × ${fund(S.fx1)} + ${S.n2} × ${fund(S.fx2)} = <b>${tys(full)}</b>.`;
+ document.querySelectorAll('#okseg button').forEach(b=>b.classList.toggle('on',+b.dataset.t===S.okThr));
  const sv=solve();
  $('solve').innerHTML=sv.fund<=0?`<p><b>Оклад не помещается.</b> При выручке ${nf(sv.at,1)} млн проценты РОПа, МОПов, ОКК и бонусы уже съедают ${nf(S.tgt,1)}%. Снизь ставки, бонусный фонд или подними худший сценарий.</p>`:
-  `<p>Максимум на одного МОПа за декабрь и январь вместе:</p><span class="num">${tys(sv.per)}</span>
-  <p>Декабрь <b>${tys(sv.d)}</b> + январь <b>${tys(sv.j)}</b>. Окладный фонд до ${tys(sv.fund)}. Самая тяжёлая точка — выручка ${nf(sv.at,1)} млн: там ФОТ упрётся ровно в ${nf(S.tgt,1)}%.</p>
+  `<p>Максимум на одного МОПа за декабрь и январь вместе${S.okThr?` (получат те, кто выполнил план от ${S.okThr}%)`:''}:</p><span class="num">${tys(sv.per)}</span>
+  <p>Декабрь <b>${tys(sv.d)}</b> + январь <b>${tys(sv.j)}</b>. Фактические выплаты окладов до ${tys(sv.fund)}. Самая тяжёлая точка — выручка ${nf(sv.at,1)} млн: там ФОТ упрётся ровно в ${nf(S.tgt,1)}%.</p>
   <button class="main" id="apply" style="margin-top:12px">Поставить этот оклад в расчёт</button>`;
  if($('apply'))$('apply').onclick=()=>{S.fx1=sv.d;S.fx2=sv.j;off();sync();upd();toast('Оклад поставлен: '+tys(sv.d)+' + '+tys(sv.j))};
  document.querySelectorAll('#models .mdl').forEach(b=>{const m=MODELS[b.dataset.m];b.classList.toggle('on',JSON.stringify(m.rr)===JSON.stringify(S.rr)&&JSON.stringify(m.mr)===JSON.stringify(S.mr))});
@@ -402,6 +409,7 @@ function upd(){
 ranges.forEach(k=>$(k).addEventListener('input',e=>{S[k]=+e.target.value;$('o_'+k).textContent=fmt[k](S[k]);off();upd()}));
 document.querySelectorAll('#presets button').forEach(b=>b.onclick=()=>{S=Object.assign(clone(BASE),clone(PRE[b.dataset.p]));document.querySelectorAll('#presets button').forEach(x=>x.classList.toggle('on',x===b));sync();upd()});
 document.querySelectorAll('#models .mdl').forEach(b=>b.onclick=()=>{Object.assign(S,clone(MODELS[b.dataset.m]));off();sync();upd();toast('Модель: '+b.querySelector('b').textContent)});
+document.querySelectorAll('#okseg button').forEach(b=>b.onclick=()=>{S.okThr=+b.dataset.t;off();upd()});
 $('reset').onclick=()=>{S=clone(BASE);document.querySelectorAll('#presets button').forEach((x,i)=>x.classList.toggle('on',i===0));sync();upd()};
 function doSave(){let n=$('vname').value.trim();if(!n)n='Вариант '+(V.length+1);if(V.length>=8){toast('Не больше 8 вариантов — удали лишний');return}
  V.push({name:n,s:clone(S)});saveV();$('vname').value='';upd();toast('Сохранено: '+n)}
