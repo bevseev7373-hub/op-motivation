@@ -3,30 +3,31 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Мотивация ОП · дек–янв</title>
+<title>Мотивация ОП · сводная модель</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;700;800&family=Manrope:wght@400;500;600;800&display=swap" rel="stylesheet">
 <style>
-/* VOICE рабочий инструмент РОПа: плотно, честно, цифры крупно
-   IDEA пульт мотивации: двигаешь ползунки — видишь долю выручки, которая уходит команде, и где ломается коридор
-   PICTURE большой процент ФОТ на шкале 6–7%, полоса статей, карта рисков «выручка × ставка МОПов», варианты рядом
-   COLOUR как на визитке: бумага, чернила, кобальт; зелёный — коридор, тёплый — перерасход
-   TYPE Unbounded для цифр и заголовков, Manrope для текста; LAYOUT результат слева и липкий, пульт справа; карта и сравнение — во всю ширину */
+/* VOICE рабочая модель для решения: Олег, Кристина, Наташа и Богдан смотрят одну цифру — долю отдела продаж в выручке запуска
+   IDEA пульт мотивации на весь запуск: личный план, план отдела, план запуска и копилка — двигаешь, видишь, где 7%
+   PICTURE крупный процент ФОТ отдела за запуск на шкале до 7%, полоса статей, по месяцам, стресс-тест по выручке
+   COLOUR как на визитке Богдана: бумага, чернила, кобальт; зелёный — открыто и в рамке, тёплый — копилка, красный — за 7%
+   TYPE Unbounded для цифр и заголовков, Manrope для текста; LAYOUT итог слева и липкий, пульт справа; ниже таблицы во всю ширину */
 :root{color-scheme:light dark;
 --bg:light-dark(#f6f5f1,#0f1018);--ink:light-dark(#14161c,#eef0f8);--muted:light-dark(#5e6270,#a9aec2);
 --card:light-dark(#ffffff,#181a26);--line:light-dark(#e4e2da,#2a2d3d);--acc:light-dark(#2f45ff,#8291ff);
 --acc-ink:light-dark(#ffffff,#0f1018);--acc-t:light-dark(#e8ebff,#1f2340);--deep:light-dark(#11132a,#dfe3ff);
 --warm:light-dark(#ff7a3d,#ff9a66);--ok:light-dark(#0f8a4b,#4fd18c);--bad:light-dark(#d23b2a,#ff7a6b);
---h0:light-dark(#dfe5ff,#1d2442);--h1:light-dark(#d4f1e1,#173a29);--h2:light-dark(#8fdcb2,#1f6a44);--h3:light-dark(#ffd2b0,#5a3218);--h4:light-dark(#ff9f7a,#8a3a22);--h5:light-dark(#f2614b,#b83a2a)}
+--okt:light-dark(#e3f6ec,#123222);--badt:light-dark(#fde7e3,#3a1714);--wat:light-dark(#fff1dc,#3a2a12);--wa:light-dark(#a25a00,#ffb44d)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Manrope",system-ui,sans-serif;overflow-x:clip}
 h1,h2,.num{font-family:"Unbounded","Arial Black",sans-serif;letter-spacing:-.02em}
-h1{font-size:clamp(28px,4.6vw,46px);line-height:1.06;margin:14px 0 8px;text-wrap:balance}
+h1{font-size:clamp(28px,4.4vw,44px);line-height:1.06;margin:14px 0 8px;text-wrap:balance}
 h1 .hl{background:var(--acc);color:var(--acc-ink);border-radius:.18em;padding:0 .14em}
 h2{font-size:18px;margin:0 0 12px;display:flex;align-items:center;gap:8px}
-h2::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--acc)}
+h2::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--acc);flex:none}
+h3{font-size:16px;margin:0 0 8px}
 p{margin:0}.muted{color:var(--muted)}.sm{font-size:13.5px}
 .wrap{max-width:1240px;margin:0 auto;padding:22px max(4vw,16px) 48px}
 .pill{display:inline-block;background:var(--acc);color:var(--acc-ink);border-radius:999px;padding:6px 14px;font-weight:800;font-size:14px;text-decoration:none}
@@ -35,391 +36,365 @@ p{margin:0}.muted{color:var(--muted)}.sm{font-size:13.5px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:20px}
 .wide{margin-top:22px}
 .ctl{display:grid;gap:16px}
-.presets,.btns{display:flex;flex-wrap:wrap;gap:8px}
+.btns,.seg{display:flex;flex-wrap:wrap;gap:8px}
 button{font:800 14px/1 "Manrope",sans-serif;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
 button:hover,button.on{background:var(--ink);color:var(--bg)}
 button.main{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
-button.main:hover{filter:brightness(1.1)}
+.seg button{min-height:40px;padding:0 14px}
 button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 .row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;margin-top:12px}
 .row label{font-weight:600}.row output{font-family:"Unbounded",sans-serif;font-weight:700;font-size:15px;white-space:nowrap}
 .row input[type=range]{grid-column:1/-1;width:100%;accent-color:var(--acc);height:28px;margin:0}
-.row .hint{grid-column:1/-1;font-size:13px;color:var(--muted)}
+.hint{grid-column:1/-1;font-size:13px;color:var(--muted)}
+.sub{font:800 15px "Manrope",sans-serif;margin:18px 0 6px}
 table{width:100%;border-collapse:collapse;font-size:14.5px}
-th{font-weight:600;color:var(--muted);text-align:right;padding:6px;font-size:13px}th:first-child,td:first-child{text-align:left}
-td{padding:6px;border-top:1px solid var(--line);text-align:right;white-space:nowrap}
-td input{width:76px;font:700 16px "Manrope",sans-serif;text-align:right;padding:6px 8px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
-.chk{margin-top:8px;font-size:13.5px}.chk.bad{color:var(--bad);font-weight:700}
+th{font-weight:600;color:var(--muted);text-align:right;padding:7px 8px;font-size:13px;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+td{padding:7px 8px;border-top:1px solid var(--line);text-align:right;white-space:nowrap}
+td:first-child{white-space:normal}
+td input{width:100px;font:700 16px "Manrope",sans-serif;text-align:right;padding:6px 8px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+tr.tot td{font-weight:800;background:var(--acc-t)}
+td small{display:block;font-size:12px;color:var(--muted);font-weight:600}
+.scroll{overflow-x:auto}
+.ok{color:var(--ok)}.bad{color:var(--bad)}.wa{color:var(--wa)}
 .big{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
 .big .num{font-size:clamp(54px,8vw,84px);line-height:1;color:var(--acc)}
 .st{font-weight:800;font-size:14px;padding:6px 12px;border-radius:999px;white-space:nowrap}
-.st.in{background:var(--acc-t);color:var(--acc)}.st.ok{background:light-dark(#e3f6ec,#123222);color:var(--ok)}.st.hi{background:light-dark(#fde7e3,#3a1714);color:var(--bad)}
+.st.ok{background:var(--okt);color:var(--ok)}.st.hi{background:var(--badt);color:var(--bad)}.st.wa{background:var(--wat);color:var(--wa)}
 .meter{position:relative;height:16px;border-radius:999px;background:var(--acc-t);margin:18px 0 26px}
-.meter .band{position:absolute;top:0;bottom:0;background:light-dark(#bfe9d2,#1f5a3a);border-radius:4px}
+.meter .band{position:absolute;top:0;bottom:0;left:60%;width:10%;background:light-dark(#bfe9d2,#1f5a3a);border-radius:4px}
 .meter .mk{position:absolute;top:-6px;width:4px;height:28px;background:var(--ink);border-radius:2px;transform:translateX(-2px);transition:left .25s}
 .meter span{position:absolute;top:22px;font-size:12px;color:var(--muted);transform:translateX(-50%)}
-.stackbar{display:flex;height:34px;border-radius:12px;overflow:hidden;gap:2px;background:var(--card)}
+.stackbar{display:flex;height:34px;border-radius:12px;overflow:hidden;gap:2px}
 .stackbar div{transition:width .25s}
 .leg{display:grid;gap:2px;margin-top:12px}
 .leg .li{display:grid;grid-template-columns:14px minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:5px 0;border-top:1px solid var(--line);font-size:14.5px}
-.leg i{width:12px;height:12px;border-radius:4px}.leg b{font-family:"Unbounded",sans-serif;font-size:13.5px}.leg em{font-style:normal;color:var(--muted);width:5.2em;text-align:right}
+.leg i{width:12px;height:12px;border-radius:4px}.leg b{font-family:"Unbounded",sans-serif;font-size:13.5px}.leg em{font-style:normal;color:var(--muted);width:5.4em;text-align:right}
+.months{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
+.months div,.stress div{border-radius:16px;padding:10px;background:var(--acc-t)}
+.months small,.stress small{display:block;font-size:12.5px;color:var(--muted)}
+.months b{font-family:"Unbounded",sans-serif;font-size:18px}
+.stress{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:6px}
+.stress div{text-align:center;padding:8px 4px}.stress b{font-family:"Unbounded",sans-serif;font-size:14px}
 .kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
-.kpi{background:var(--acc-t);border-radius:18px;padding:12px}.kpi .num{font-size:20px;display:block}.kpi small{color:var(--muted);font-size:12.5px}
-.fig{position:relative;height:230px}.fig svg{position:absolute;inset:0;width:100%;height:100%}
-/* карта рисков */
-.hm{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;margin-top:14px}
-.hm .ylab{writing-mode:vertical-rl;transform:rotate(180deg);font-size:13px;color:var(--muted);text-align:center}
-.hgrid{display:grid;gap:3px}
-.hc{border:0;border-radius:8px;min-height:40px;padding:0;font:700 13px "Manrope",sans-serif;color:light-dark(#14161c,#eef0f8);cursor:pointer;position:relative}
-.hc:hover{outline:2px solid var(--ink);outline-offset:-2px;background-image:none;color:inherit;filter:brightness(.97)}
-.hc.cur{outline:3px solid var(--ink);outline-offset:-3px;z-index:1}
-.hc.row-cur{box-shadow:inset 0 0 0 1px var(--ink)}
-.ax{font-size:12.5px;color:var(--muted);display:flex;align-items:center;justify-content:flex-end;padding-right:4px;white-space:nowrap}
-.ax.x{justify-content:center;padding:0}
-.hleg{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:14px;font-size:13.5px}
-.hleg span{display:inline-flex;align-items:center;gap:6px}.hleg i{width:16px;height:16px;border-radius:5px;display:inline-block}
-.split{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:22px;align-items:start}
-.finding{background:var(--acc-t);border-radius:18px;padding:16px;display:grid;gap:10px;font-size:15px}
-.finding b{font-family:"Unbounded",sans-serif;font-size:15px}
-/* варианты */
-.save{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+.kpi{background:var(--acc-t);border-radius:18px;padding:12px}.kpi .num{font-size:19px;display:block}.kpi small{color:var(--muted);font-size:12.5px}
+.three{margin:0;padding:0;list-style:none;display:grid;gap:12px;counter-reset:t}
+.three li{display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;font-size:17px;line-height:1.45;font-weight:600}
+.three li::before{counter-increment:t;content:counter(t);width:32px;height:32px;border-radius:10px;background:var(--acc);color:var(--acc-ink);display:grid;place-items:center;font:800 15px "Unbounded",sans-serif}
+.three em{font-style:normal;color:var(--acc)}
+.warn{margin-top:12px;padding:12px 14px;border-radius:16px;background:var(--wat);color:var(--wa);font-size:14.5px;font-weight:600}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.list{margin:0;padding-left:1.1em;display:grid;gap:7px}
+.tag{display:inline-block;font:800 12px "Manrope",sans-serif;padding:3px 9px;border-radius:999px;margin-right:6px;vertical-align:1px}
+.tag.d{background:var(--okt);color:var(--ok)}.tag.o{background:var(--wat);color:var(--wa)}
+.save{display:flex;gap:8px;flex-wrap:wrap}
 .save input{flex:1 1 220px;font:600 16px "Manrope",sans-serif;min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .chip{display:inline-flex;align-items:center;border:1.5px solid var(--line);border-radius:999px;background:var(--bg)}
-.chip button{border:0;min-height:40px;padding:0 12px;font-weight:700}
-.chip button.x{padding:0 12px;color:var(--muted);font-size:18px}
-.cmp{display:grid;gap:10px;margin-top:18px}
-.cr{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr) 4.2em;gap:12px;align-items:center}
-.cr .nm{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.cr .pc{font-family:"Unbounded",sans-serif;font-weight:700;font-size:14px;text-align:right}
-.track{position:relative;height:26px}
-.track .sb{position:absolute;left:0;top:0;bottom:0;display:flex;gap:2px;border-radius:8px;overflow:hidden}
-.track .l6,.track .l7{position:absolute;top:-4px;bottom:-4px;width:0;border-left:2px dashed var(--muted)}
-.scroll{overflow-x:auto}
-.ctab{margin-top:18px}.ctab td.dn{color:var(--ok)}.ctab td.up{color:var(--bad)}.ctab small{display:block;font-size:12px;font-weight:600}
-.ctab th{white-space:nowrap}.ctab th:first-child,.ctab td:first-child{position:sticky;left:0;background:var(--card);z-index:1;white-space:normal;min-width:9em}
-.swipe{display:none;font-size:13px;color:var(--muted);margin-top:14px}
-@media(max-width:600px){.swipe{display:block}.ctab td:first-child,.ctab th:first-child{min-width:7.5em;box-shadow:6px 0 6px -6px rgba(0,0,0,.25)}}
-.empty{margin-top:14px;padding:16px;border:1.5px dashed var(--line);border-radius:18px;color:var(--muted);font-size:14.5px}
+.chip button{border:0;min-height:40px;padding:0 12px}
 .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:999px;font-weight:800;opacity:0;pointer-events:none;transition:.25s;z-index:9}
 .toast.show{opacity:1;transform:translateX(-50%)}
-.toast button{margin-left:10px;min-height:32px;border-color:var(--bg);color:var(--bg)}
-textarea{width:100%;min-height:220px;margin-top:12px;font:14px/1.5 "Manrope",sans-serif;padding:12px;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
-.st.wa{background:light-dark(#fff1dc,#3a2a12);color:light-dark(#a25a00,#ffb44d)}
-.stress{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:6px}
-.stress div{border-radius:14px;padding:8px 6px;text-align:center}
-.stress b{display:block;font-family:"Unbounded",sans-serif;font-size:15px}.stress small{font-size:12px;color:light-dark(#3a3d48,#cfd3e2)}
-.models{display:grid;gap:8px}
-.mdl{display:grid;grid-template-columns:minmax(0,1fr);text-align:left;border-radius:18px;min-height:0;padding:12px 14px;line-height:1.35;font-weight:600}
-.mdl b{font:800 15px "Manrope",sans-serif}.mdl span{font-size:13.5px;color:var(--muted);font-weight:500}
-.mdl.on span,.mdl:hover span{color:inherit;opacity:.8}
-.solve{background:var(--acc-t);border-radius:18px;padding:16px;margin-top:16px}
-.solve .num{font-size:clamp(24px,4vw,30px);color:var(--acc);display:block;margin:4px 0}
-.solve p{font-size:14.5px}
-.seg{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.seg button{min-height:40px;padding:0 14px}
-.sub{font:800 15px "Manrope",sans-serif;margin:18px 0 0}
-@media(max-width:900px){.grid,.split{grid-template-columns:minmax(0,1fr)}.res{position:static;order:-1}}
-@media(max-width:600px){.hc{font-size:0;min-height:36px}.cr{grid-template-columns:minmax(0,6.5em) minmax(0,1fr) 3.6em;gap:8px}.ax{font-size:11px}}
-@media(max-width:520px){.kpis{grid-template-columns:minmax(0,1fr)}td input{width:62px}}
+textarea{width:100%;min-height:200px;margin-top:12px;font:14px/1.5 "Manrope",sans-serif;padding:12px;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+@media(max-width:900px){.grid,.cols{grid-template-columns:minmax(0,1fr)}.res{position:static;order:-1}}
+@media(max-width:600px){table{font-size:13px}td,th{padding:6px 5px}td input{width:66px}.stress{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:520px){.kpis{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){.meter .mk,.stackbar div,.toast{transition:none}}
 </style></head><body>
 <div class="wrap">
 <a class="pill" href="https://t.me/bogdan_richter">@bogdan_richter</a>
-<h1>Мотивация ОП: декабрь и январь, <span class="hl">до февраля</span></h1>
-<p class="muted">Только декабрь и январь: РОП, МОПы и ОКК, без РОПов групп. Двигай ползунки — сразу видно долю ФОТ отдела продаж в выручке. Цифры по умолчанию — модель от 01.12: декабрь 25,3 + январь 15,2 = 40,5 млн.</p>
+<h1>Мотивация отдела продаж: <span class="hl">сводная модель</span> запуска</h1>
+<p class="muted">Декабрь, январь и февраль одной моделью. Схема Наташи, решения созвона 03.12 и факт прошлого запуска. Всё, что ещё не решено, — переключатели: двигай и смотри, где проходит потолок 7%.</p>
 
 <div class="grid">
 <div class="res">
  <div class="card">
-  <div class="big"><span class="num" id="tot">5,6%</span><span class="st in" id="st"></span></div>
+  <div class="big"><span class="num" id="tot">—</span><span class="st" id="st"></span></div>
   <p class="muted sm" id="totrub"></p>
-  <div class="meter"><div class="band" id="band" style="left:60%;width:5%"></div><div class="mk" id="mk"></div><span style="left:0">0%</span><span style="left:60%">6%</span><span style="left:70%">7%</span><span style="left:100%">10%</span></div>
+  <div class="meter"><div class="band"></div><div class="mk" id="mk"></div><span style="left:0">0%</span><span style="left:60%">6%</span><span style="left:70%">7%</span><span style="left:100%">10%</span></div>
   <div class="stackbar" id="bar"></div>
   <div class="leg" id="leg"></div>
-  <p class="sub" style="margin-top:16px">Если выручка за дек–янв будет:</p>
+  <div class="months" id="months"></div>
+  <p class="sub" style="margin-top:16px">Если весь запуск сделает:</p>
   <div class="stress" id="stress"></div>
   <div class="kpis">
-   <div class="kpi"><span class="num" id="kHead"></span><small>доход РОПа за дек–янв</small></div>
-   <div class="kpi"><span class="num" id="kMop"></span><small>средний доход МОПа за дек–янв</small></div>
-   <div class="kpi"><span class="num" id="kFul"></span><small>выполнение плана командой</small></div>
+   <div class="kpi"><span class="num" id="kMop"></span><small>менеджер в среднем в месяц</small></div>
+   <div class="kpi"><span class="num" id="kTop"></span><small>лучший менеджер в феврале</small></div>
+   <div class="kpi"><span class="num" id="kRop"></span><small>РОП за запуск</small></div>
   </div>
-  <div class="btns"><button class="main" id="copy">Скопировать отчёт</button><button id="toSave">Сохранить как вариант</button></div>
+  <div class="btns"><button class="main" id="copy">Скопировать отчёт</button><button id="toSave">Сохранить вариант</button></div>
   <textarea id="fallback" hidden aria-label="Текст отчёта"></textarea>
- </div>
- <div class="card">
-  <h2>ФОТ ОП при разной выручке</h2>
-  <p class="muted sm">Оклады и ОКК не зависят от выручки, поэтому при меньшей выручке их доля растёт; грейд РОПа меняется вместе с выполнением плана. Зелёная полоса — цель 6% — потолок ФОТ, точка — текущий расчёт.</p>
-  <div class="fig"><svg id="cv" role="img" aria-label="ФОТ ОП в процентах от выручки"></svg></div>
- </div>
- <div class="card">
-  <h2>Доход МОПа по когортам за дек–янв</h2>
-  <div class="row"><label for="plan">Личный план МОПа за дек–янв</label><output id="o_plan"></output><input type="range" id="plan" min="0.5" max="6" step="0.1"><span class="hint" id="planhint"></span></div>
-  <table><thead><tr><th>Когорта</th><th>Выполнение</th><th>Ставка</th><th>Доход</th></tr></thead><tbody id="coh"></tbody></table>
-  <p class="muted sm" style="margin-top:8px">Доход = оклады за декабрь и январь (если выполнен порог) + ставка × план × выполнение (середина диапазона).</p>
  </div>
 </div>
 
 <div class="ctl">
- <div class="card"><h2>Модель мотивации</h2>
-  <p class="muted sm" style="margin-bottom:10px">Ставки РОПа и МОПов по выполнению плана. Чем уже разброс, тем меньше зарплата зависит от того, угадали ли мы с планом.</p>
-  <div class="models" id="models">
-   <button class="mdl" data-m="wide"><b>Широкая · 5 грейдов</b><span>РОП 1,5–3%, МОП 1,5–5%. Сильный стимул перевыполнять, но больно, если план поставлен мимо</span></button>
-   <button class="mdl" data-m="mid"><b>Узкая · 3 ступени</b><span>РОП 1,75 / 2 / 2,25%, МОП 3 / 3,5 / 4%: до 80%, 81–100%, выше 100%. Понятно и предсказуемо</span></button>
-   <button class="mdl" data-m="flat"><b>Плоская · на тест</b><span>РОП 2%, МОП 3,5% от личной кассы при любом выполнении. План — ориентир, а не условие оплаты</span></button>
-  </div>
+ <div class="card"><h2>Готовые схемы</h2>
+  <div class="seg" id="pre"><button data-p="rec">Рекомендую: 3% → 4%, несгораемая</button><button data-p="nat">Как у Наташи: 2% → 3%, фикс</button><button data-p="old">Как в прошлый раз: 40 тыс. + 2%</button></div>
+  <p class="hint" style="margin-top:8px">«Как в прошлый раз» — без оклада РОПа 150 тыс., только его 1%. «Как у Наташи» — от выручки без вычета комиссий, как в её расчёте.</p>
  </div>
 
- <div class="card"><h2>Команда и оклады</h2>
-  <div class="row"><label for="n1">МОПов в декабре</label><output id="o_n1"></output><input type="range" id="n1" min="2" max="30" step="1"></div>
-  <div class="row"><label for="n2">МОПов в январе</label><output id="o_n2"></output><input type="range" id="n2" min="2" max="30" step="1"></div>
-  <div class="row"><label for="fx1">Оклад МОПа за декабрь</label><output id="o_fx1"></output><input type="range" id="fx1" min="0" max="60000" step="500"></div>
-  <div class="row"><label for="fx2">Оклад МОПа за январь</label><output id="o_fx2"></output><input type="range" id="fx2" min="0" max="60000" step="500"></div>
-  <p class="sub">Оклад платится, если личный план выполнен</p>
-  <div class="seg" id="okseg"><button data-t="0">в любом случае</button><button data-t="61">от 61%</button><button data-t="81">от 81%</button><button data-t="101">от 101%</button></div>
-  <p class="hint muted sm" id="fundhint" style="margin-top:8px"></p>
-  <p class="sub">Какой оклад можно дать, чтобы не улететь</p>
-  <div class="row"><label for="tgt">Потолок ФОТ ОП</label><output id="o_tgt"></output><input type="range" id="tgt" min="5.5" max="7" step="0.1"></div>
-  <div class="row"><label for="rmin">Худший сценарий выручки</label><output id="o_rmin"></output><input type="range" id="rmin" min="10" max="40" step="1"><span class="hint">Подбор проверяет всю вилку от худшего до лучшего сценария и берёт самую тяжёлую точку</span></div>
-  <div class="row"><label for="rmax">Лучший сценарий выручки</label><output id="o_rmax"></output><input type="range" id="rmax" min="30" max="80" step="1"></div>
-  <div class="row"><label for="split">Доля оклада на декабрь</label><output id="o_split"></output><input type="range" id="split" min="20" max="80" step="5"><span class="hint">Декабрь — полмесяца с 15.12 плюс обучение, январь — полный месяц</span></div>
-  <div class="solve" id="solve"></div>
+ <div class="card"><h2>Сценарий запуска</h2>
+  <div class="seg" id="fpre"><button data-f="50">50 млн · провал</button><button data-f="100">100 млн</button><button data-f="plan">План</button><button data-f="150">150 млн</button><button data-f="200">200 млн</button></div>
+  <div class="row"><label for="F">Выручка всего запуска, млн ₽</label><output id="o_F"></output><input type="range" id="F" min="20" max="250" step="0.5"><span class="hint" id="fhint"></span></div>
+  <div class="row"><label for="chk">Средний чек</label><output id="o_chk"></output><input type="range" id="chk" min="60000" max="200000" step="250"></div>
+  <div class="row"><label for="bank">Комиссии банка и рассрочек, % выручки</label><output id="o_bank"></output><input type="range" id="bank" min="0" max="20" step="0.5"><span class="hint">Мотивацию считаем от денег, пришедших на счёт: выручка минус эта доля. У внешнего отдела в прошлый раз было 12% — уточнить у Кристины.</span></div>
  </div>
 
- <div class="card"><h2>Сценарии</h2>
-  <div class="presets" id="presets">
-   <button data-p="base" class="on">Оптимум · 40,5 млн</button><button data-p="min">Минимум · 31,2</button><button data-p="max">Максимум · 51,8</button><button data-p="sup">Супермакс · 67,6</button><button data-p="caps">Потолки: РОП 3%, МОП 5%</button>
-  </div>
-  <p class="muted sm" style="margin-top:10px">Сценарии меняют выручку (×0,77 / ×1,28 / ×1,67 от оптимума, как в модели); выполнение плана РОПом считается само.</p>
+ <div class="card"><h2>План и команда по месяцам</h2>
+  <p class="muted sm">План запуска − автооплаты = план отдела ÷ менеджеры = личный план. План ставим перед каждым месяцем.</p>
+  <div class="scroll" style="margin-top:8px"><table id="mt"></table></div>
+  <p class="hint" style="margin-top:8px">Несгораемая или фикс — в рублях на человека за месяц. ОКК — на месяц на всех.</p>
  </div>
 
- <div class="card"><h2>Выручка</h2>
-  <div class="row"><label for="rev">Выручка за дек–янв, млн ₽</label><output id="o_rev"></output><input type="range" id="rev" min="15" max="90" step="0.1"><span class="hint">Декабрь 25,3 + январь 15,2 млн по оптимуму</span></div>
-  <div class="row"><label for="auto">Автооплаты (без МОПа)</label><output id="o_auto"></output><input type="range" id="auto" min="0" max="60" step="1"><span class="hint">Процент МОПа считается только от кассы через ОП</span></div>
+ <div class="card"><h2>Менеджер</h2>
+  <p class="sub" style="margin-top:0">Гарантированная часть</p>
+  <div class="seg" id="scheme"><button data-v="max">Несгораемая или процент — что больше</button><button data-v="fix">Фикс + процент</button></div>
+  <p class="hint" id="schemeHint" style="margin-top:8px"></p>
+  <div class="row"><label for="std">Выполняют стандарты ДИ</label><output id="o_std"></output><input type="range" id="std" min="50" max="100" step="5"><span class="hint">Гарантию платим только тем, кто держит нормы из должностной инструкции: лиды в день, время ответа, диалоги, отработанные дни.</span></div>
+  <p class="sub">Процент от своих денег на счёте</p>
+  <div class="row"><label for="r1">Базовая ставка</label><output id="o_r1"></output><input type="range" id="r1" min="1" max="4" step="0.25"></div>
+  <div class="row"><label for="r2">Ставка при выполнении личного плана</label><output id="o_r2"></output><input type="range" id="r2" min="1" max="5" step="0.25"></div>
+  <div class="seg" id="mode" style="margin-top:10px"><button data-v="all">на все сделки месяца</button><button data-v="above">только на сделки сверх плана</button></div>
+  <div class="warn" id="cliff" hidden></div>
  </div>
 
- <div class="card"><h2>РОП (Богдан) — до 3% от выручки</h2>
-  <div class="row"><label for="tplan">План команды на дек–янв, млн ₽</label><output id="o_tplan"></output><input type="range" id="tplan" min="20" max="80" step="0.5"><span class="hint">Выполнение = выручка ÷ план. От него зависит грейд</span></div>
-  <table><thead><tr><th>Выполнение от</th><th>% от выручки</th></tr></thead><tbody id="rt"></tbody></table>
-  <p class="chk" id="chkR"></p>
+ <div class="card"><h2>Копилка отдела</h2>
+  <div class="row"><label for="coin">Монета с каждой продажи менеджера</label><output id="o_coin"></output><input type="range" id="coin" min="0" max="1500" step="100"></div>
+  <div class="seg" id="pig" style="margin-top:10px"><button data-v="dbl">План запуска удваивает копилку</button><button data-v="auto">Плюс монеты с автооплат</button></div>
+  <p class="hint" id="pigHint" style="margin-top:8px"></p>
  </div>
 
- <div class="card"><h2>МОП — до 5% от личной кассы</h2>
-  <table><thead><tr><th>Выполнение от</th><th>Ставка, %</th><th>Доля команды, %</th></tr></thead><tbody id="mt"></tbody></table>
-  <p class="chk" id="chkM"></p>
- </div>
-
- <div class="card"><h2>ОКК</h2>
-  <div class="row"><label for="okk">Оклад ОКК в месяц</label><output id="o_okk"></output><input type="range" id="okk" min="0" max="100000" step="5000"></div>
-  <div class="row"><label for="okm">Месяцев работы ОКК</label><output id="o_okm"></output><input type="range" id="okm" min="0" max="4" step="0.5"><span class="hint">1,5 = полмесяца в декабре (с 15.12) + январь; 2 человека — ставь 3</span></div>
- </div>
- <div class="card"><h2>Бонусы и премии</h2>
-  <div class="row"><label for="bon">Фонд бонусов и премий, % выручки</label><output id="o_bon"></output><input type="range" id="bon" min="0" max="1" step="0.05"><span class="hint">Одна статья: конкурсы, премии, наставники — расходуется сверху по решению РОПа</span></div>
-  <button id="reset" style="margin-top:14px">Сбросить к оптимуму</button>
+ <div class="card"><h2>РОП и проверка качества</h2>
+  <div class="row"><label for="rop">РОП (Богдан), % денег на счёте</label><output id="o_rop"></output><input type="range" id="rop" min="0.5" max="3" step="0.1"></div>
+  <div class="seg" id="ropBase" style="margin-top:10px"><button data-v="all">со всего запуска</button><button data-v="op">только через отдел продаж</button></div>
+  <div class="row"><label for="grp">РОПов групп в феврале</label><output id="o_grp"></output><input type="range" id="grp" min="0" max="4" step="1"></div>
+  <div class="row"><label for="grpR">Ставка РОПа группы, % февральских денег</label><output id="o_grpR"></output><input type="range" id="grpR" min="0.1" max="0.8" step="0.05"></div>
+  <button id="reset" style="margin-top:14px">Сбросить к базе</button>
  </div>
 </div>
 </div>
 
-<section class="card wide" id="risk">
- <h2>Карта рисков: где ломается коридор 6–7%</h2>
- <p class="muted">Каждая клетка — ФОТ ОП при своей выручке и средней ставке МОПов. Ставка растёт, когда МОПы перевыполняют личные планы, даже если общая выручка просела. Остальные настройки — как сейчас. Нажми на клетку, чтобы перенести её выручку в расчёт.</p>
- <div class="split" style="margin-top:6px">
-  <div>
-   <div class="hm"><div class="ylab">средняя ставка МОПа, % от кассы</div><div class="hgrid" id="hg"></div></div>
-   <div class="hleg" id="hleg"></div>
-  </div>
-  <div class="finding" id="find"></div>
+<section class="card wide">
+ <h2>Мотивация в трёх предложениях</h2>
+ <p class="muted sm" style="margin-bottom:12px">Так, как её услышит менеджер. Текст меняется вместе с настройками.</p>
+ <ol class="three" id="three"></ol>
+</section>
+
+<section class="card wide">
+ <h2>По месяцам</h2>
+ <div class="scroll"><table id="mon"></table></div>
+ <p class="muted sm" style="margin-top:8px" id="monNote"></p>
+</section>
+
+<section class="card wide">
+ <h2>Сколько получит менеджер</h2>
+ <p class="muted sm" style="margin-bottom:8px" id="exNote"></p>
+ <div class="scroll"><table id="ex"></table></div>
+ <p class="muted sm" style="margin-top:8px" id="olegNote"></p>
+</section>
+
+<section class="card wide">
+ <h2>Если выручка будет другой</h2>
+ <p class="muted sm" style="margin-bottom:8px">Месяцы в тех же долях, команда та же. Мало продали — все на минималке без подарков, много — доля отдела не растёт.</p>
+ <div class="scroll"><table id="rv"></table></div>
+</section>
+
+<section class="card wide">
+ <h2>Считаем от пика: сколько менеджеров в феврале</h2>
+ <p class="muted sm" style="margin-bottom:8px" id="peakNote"></p>
+ <div class="scroll"><table id="peak"></table></div>
+</section>
+
+<section class="card wide">
+ <h2>Что решили 03.12 и что осталось</h2>
+ <div class="cols">
+  <div><h3>Решили на созвоне — уже в модели</h3><ul class="list">
+   <li><span class="tag d">решено</span>База — деньги, пришедшие на счёт, а не «выручка».</li>
+   <li><span class="tag d">решено</span>Весь отдел продаж — не больше 7% выручки, предохранители в самой системе.</li>
+   <li><span class="tag d">решено</span>Декабрь 8 человек, январь 8, февраль считаем от пика (около 17–20).</li>
+   <li><span class="tag d">решено</span>План запуска − автооплаты = план отдела ÷ менеджеры = личный план, ставим помесячно.</li>
+   <li><span class="tag d">решено</span>Три уровня: личный план, план отдела, план запуска. Командная часть — фондом, не процентом.</li>
+   <li><span class="tag d">решено</span>Копилка, которую видит весь отдел, тратим на подарки и сертификаты.</li>
+   <li><span class="tag d">решено</span>Несгораемая сумма — за выполнение стандартов из должностной инструкции.</li>
+   <li><span class="tag d">решено</span>Директ — отдельный бюджет, в 7% не входит.</li>
+   <li><span class="tag d">решено</span>Мотивация объясняется в трёх предложениях.</li>
+  </ul></div>
+  <div><h3>Осталось решить — в модели стоит база</h3><ul class="list">
+   <li><span class="tag o">открыто</span>Комиссии банка и рассрочек: какой % вычитаем (база 10%, прошлый раз у внешнего 12%).</li>
+   <li><span class="tag o">открыто</span>Несгораемая «или процент» (как у Олега) или фикс сверху (как у Наташи).</li>
+   <li><span class="tag o">открыто</span>3% на все сделки или только сверх личного плана.</li>
+   <li><span class="tag o">открыто</span>РОП: ставка и база — весь запуск или только отдел продаж.</li>
+   <li><span class="tag o">открыто</span>Доля автооплат: по отчётам прошлого запуска 14–16%, по памяти команды 30–40%.</li>
+   <li><span class="tag o">открыто</span>План декабря (200 продаж) и что делаем с январём.</li>
+   <li><span class="tag o">открыто</span>Нормы стандартов в должностной инструкции.</li>
+   <li><span class="tag o">открыто</span>Когда открываем копилку и на что тратим.</li>
+  </ul></div>
  </div>
 </section>
 
 <section class="card wide" id="variants">
- <h2>Варианты и сравнение</h2>
- <p class="muted">Сохрани текущие настройки под своим именем, поменяй ползунки и сравни. Варианты хранятся в этом браузере.</p>
- <div class="save"><input id="vname" maxlength="40" placeholder="Например: оклад 20 тыс., 14 МОПов" aria-label="Название варианта"><button class="main" id="vsave">Сохранить вариант</button></div>
+ <h2>Варианты</h2>
+ <p class="muted sm" style="margin-bottom:10px">Сохрани настройки, поменяй и сравни. Хранятся в этом браузере.</p>
+ <div class="save"><input id="vname" maxlength="40" placeholder="Например: несгораемая 25 тыс., 3% сверх плана" aria-label="Название варианта"><button class="main" id="vsave">Сохранить</button></div>
  <div class="chips" id="chips"></div>
- <div class="cmp" id="cmp"></div>
- <p class="swipe" id="swipe" hidden>Таблицу можно листать вбок →</p><div class="scroll"><table class="ctab" id="ctab"></table></div>
+ <div class="scroll"><table id="vt" style="margin-top:12px"></table></div>
 </section>
+
+<p class="muted sm" style="margin-top:22px">Источники: созвон 03.12.2026 (Богдан, Олег, Кристина, Наташа), модель Наташи от 03.12, расчёт выплат внутреннего ОП 2025, паспорт проекта (мотивация 1 и 2), модель Богдана от 01.12. Прошлый запуск: свой отдел 6,0% выручки, оба отдела 8,5%; менеджер в среднем около 90 тыс. в месяц, в пиковый месяц 101–162 тыс.</p>
 </div>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
 {
-const TH=[0,61,81,101,121],MID=[50,70,90,110,130],LBL=['до 60%','61–80%','81–100%','101–120%','121%+'];
-const BASE={rev:40.5,auto:30,tplan:40.5,rr:[1.5,1.75,2,2.5,3],mr:[1.5,2.5,3.5,4.5,5],ms:[10,25,30,20,15],fx1:15000,fx2:10000,n1:12,n2:12,okk:50000,okm:1.5,bon:0.25,plan:2.4,tgt:6.5,rmin:20,rmax:50,split:60,okThr:61};
-const MODELS={wide:{rr:[1.5,1.75,2,2.5,3],mr:[1.5,2.5,3.5,4.5,5]},mid:{rr:[1.75,1.75,2,2.25,2.25],mr:[3,3,3.5,4,4]},flat:{rr:[2,2,2,2,2],mr:[3.5,3.5,3.5,3.5,3.5]}};
-const PRE={base:{},min:{rev:31.2},max:{rev:51.8},sup:{rev:67.6},caps:{rr:[3,3,3,3,3],mr:[5,5,5,5,5]}};
-const XS=[20,25,30,35,40,45,50,55,60,65,70],YS=[5,4.5,4,3.5,3,2.5,2,1.5];
-const KEY='motivOP_dekjan2',VKEY='motivOP_variants';
-let S,V=[],lastDel=null;
+const GR=[[.10,.6],[.25,.8],[.30,.95],[.20,1.1],[.15,1.3]],KK=GR.reduce((a,g)=>a+g[0]*g[1],0);
+const MN=['Декабрь','Январь','Февраль'],MW=['декабрь','январь','февраль'];
+const BASE={F:131.4,chk:114250,bank:10,mon:[{p:200,a:5,n:8,g:15000,okk:25000},{p:133,a:20,n:8,g:20000,okk:50000},{p:817,a:40,n:17,g:25000,okk:100000}],
+ scheme:'max',std:90,r1:3,r2:4,mode:'all',coin:500,pig:'dbl',rop:2,ropBase:'all',grp:2,grpR:0.4};
+const PRESETS={rec:{},nat:{bank:0,std:100,scheme:'fix',r1:2,r2:3,mode:'all',grp:0,g:[15000,10000,25000]},old:{scheme:'fix',std:100,r1:2,r2:2,coin:0,rop:1,ropBase:'op',grp:0,g:[20000,40000,40000]}};
+const KEY='motivModel2',VKEY='motivModelV';
 const $=id=>document.getElementById(id);
-const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const nf=(x,d=1)=>x.toLocaleString('ru-RU',{minimumFractionDigits:d,maximumFractionDigits:d});
-const mln=x=>nf(x/1e6,1)+' млн ₽',mln2=x=>nf(x/1e6,2)+' млн ₽',tys=x=>Math.round(x/1000).toLocaleString('ru-RU')+' тыс. ₽';
 const clone=o=>JSON.parse(JSON.stringify(o));
-function load(){try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s)return Object.assign(clone(BASE),s)}catch(e){}return clone(BASE)}
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const nf=(x,d=1)=>(+x).toLocaleString('ru-RU',{minimumFractionDigits:d,maximumFractionDigits:d});
+const mln=x=>nf(x/1e6,1)+' млн',tys=x=>Math.round(x/1000).toLocaleString('ru-RU')+' тыс.',rub=x=>Math.round(x).toLocaleString('ru-RU')+' ₽';
+const pl3=(n,a,b,c)=>{const k=Math.abs(Math.round(n))%100,k1=k%10;return k>10&&k<20?c:k1===1?a:k1>1&&k1<5?b:c};
+let S,V=[];
+function load(){try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.mon&&s.mon.length===3)return Object.assign(clone(BASE),s)}catch(e){}return clone(BASE)}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
-function loadV(){try{const v=JSON.parse(localStorage.getItem(VKEY)||'[]');if(Array.isArray(v))return v.filter(x=>x&&x.s).map(x=>({name:String(x.name||'Вариант'),s:Object.assign(clone(BASE),x.s)}))}catch(e){}return[]}
-function saveV(){try{localStorage.setItem(VKEY,JSON.stringify(V))}catch(e){}}
-function grade(f,rr){let r=rr[0];TH.forEach((t,i)=>{if(f>=t)r=rr[i]});return r}
-function elig(p){const ss=p.ms.reduce((a,b)=>a+b,0)||1;return p.ms.reduce((a,s,i)=>a+(TH[i]>=p.okThr?s:0),0)/ss}
-function wRate(p){const ss=p.ms.reduce((a,b)=>a+b,0)||1;return p.ms.reduce((a,s,i)=>a+s*p.mr[i],0)/ss}
-function calc(p,revM,mwO){
- const r=revM??p.rev,rev=r*1e6,cash=rev*(1-p.auto/100),ful=r/p.tplan*100,gr=grade(ful,p.rr),mw=mwO??wRate(p);
- const items=[
-  ['РОП (Богдан)',rev*gr/100,'var(--acc)'],
-  ['МОПы: % от кассы',cash*mw/100,'var(--deep)'],
-  ['МОПы: оклады',(p.n1*p.fx1+p.n2*p.fx2)*elig(p),'light-dark(#8a8f9e,#6b7088)'],
-  ['ОКК',p.okk*p.okm,'light-dark(#c9cddc,#3d4257)'],
-  ['Бонусы и премии',rev*p.bon/100,'var(--warm)']];
- const tot=items.reduce((a,b)=>a+b[1],0),mops=Math.max(p.n1,p.n2);
- return{rev,cash,ful,gr,mw,items,tot,pct:tot/rev*100,mop:(items[1][1]+items[2][1])/mops};
+const planRev=p=>p.mon.reduce((a,m)=>a+m.p*p.chk,0);
+/* комиссия одного менеджера: d сделок при личном плане pp */
+function comm(p,d,pp){const c=p.chk*(1-p.bank/100);
+ if(d<pp-1e-9)return{base:d*c*p.r1/100,bon:0};
+ if(p.mode==='all')return{base:d*c*p.r1/100,bon:d*c*(p.r2-p.r1)/100};
+ return{base:d*c*p.r1/100,bon:(d-pp)*c*(p.r2-p.r1)/100}}
+/* выплата менеджеру без копилки */
+function pay(p,m,d,pp,std){const k=comm(p,d,pp),cm=k.base+k.bon;
+ if(!std)return{tot:cm,fix:0,...k};
+ if(p.scheme==='fix')return{tot:cm+m.g,fix:m.g,...k};
+ const t=Math.max(m.g,cm);return{tot:t,fix:t-cm,...k}}
+/* весь запуск при выручке F */
+function launch(p,Fm){
+ const s=(Fm??p.F)*1e6/planRev(p),q=1-p.bank/100,sd=p.std/100;let carry=0;
+ const out=p.mon.map((m,i)=>{
+  const T=m.p*s,O=T*(1-m.a/100),D=m.p*(1-m.a/100),rev=T*p.chk,cash=rev*q,f=O/D,pp=D/m.n;
+  let base=0,bon=0,fix=0,top=0,ach=0;
+  GR.forEach(([w,k])=>{const ppl=m.n*w,d=O*(k/KK)/m.n,a=pay(p,m,d,pp,true),b=pay(p,m,d,pp,false);
+   base+=ppl*a.base;bon+=ppl*a.bon;fix+=ppl*(sd*a.fix);if(d>=pp-1e-9)ach+=w;top=Math.max(top,a.tot)});
+  const coins=O*p.coin,dept=f>=1-1e-9,lau=s>=1-1e-9;carry+=coins;let pig=0;
+  if(dept){pig=carry+(lau?(p.pig==='dbl'?coins:(T-O)*p.coin):0);carry=0}
+  const rop=(p.ropBase==='all'?cash:O*p.chk*q)*p.rop/100,grp=i===2?p.grp*p.grpR/100*cash:0;
+  const items=[['РОП',rop],['РОПы групп',grp],['Менеджеры: процент',base],['Менеджеры: за личный план',bon],['Менеджеры: гарантия или фикс',fix],['Копилка',pig],['ОКК',m.okk]];
+  const sum=items.reduce((a,b)=>a+b[1],0);
+  return{m,T,O,D,rev,cash,f,pp,dept,lau,coins,pig,rop,grp,base,bon,fix,okk:m.okk,items,sum,pct:sum/rev*100,top,ach,mopPay:base+bon+fix}});
+ const L={months:out,rev:0,cash:0,sum:0,pig:0,rop:0,mop:0,nm:0,leftover:carry};
+ out.forEach(o=>{L.rev+=o.rev;L.cash+=o.cash;L.sum+=o.sum;L.pig+=o.pig;L.rop+=o.rop;L.mop+=o.mopPay;L.nm+=o.m.n});
+ L.items=out[0].items.map((it,j)=>[it[0],out.reduce((a,o)=>a+o.items[j][1],0)]);
+ L.pct=L.sum/L.rev*100;L.avg=L.mop/L.nm;L.top=out[2].top;return L}
+const COL={'РОП':'var(--acc)','РОПы групп':'light-dark(#8e9bff,#5563d8)','Менеджеры: процент':'var(--deep)','Менеджеры: за личный план':'light-dark(#5a5f8f,#9aa3d9)','Менеджеры: гарантия или фикс':'light-dark(#8a8f9e,#6b7088)','Копилка':'var(--warm)','ОКК':'light-dark(#c9cddc,#3d4257)'};
+const stc=p=>p>7?'hi':p>=6?'wa':'ok';
+const RANGES={F:[v=>nf(v,1)+' млн'],chk:[v=>rub(v)],bank:[v=>nf(v,1)+'%'],std:[v=>v+'%'],r1:[v=>nf(v,2)+'%'],r2:[v=>nf(v,2)+'%'],coin:[v=>rub(v)],rop:[v=>nf(v,1)+'%'],grp:[v=>v],grpR:[v=>nf(v,2)+'%']};
+function mtable(){
+ const f=[['p','Продаж всего, план'],['a','Автооплаты, %'],['n','Менеджеров'],['g','Несгораемая / фикс, ₽'],['okk','ОКК в месяц, ₽']];
+ $('mt').innerHTML=`<thead><tr><th></th>${MN.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>`+
+  f.map(([k,l])=>`<tr><td>${l}</td>${S.mon.map((m,i)=>`<td><input type="number" data-i="${i}" data-k="${k}" value="${m[k]}" min="0" step="${k==='g'||k==='okk'?1000:1}" aria-label="${l}, ${MW[i]}"></td>`).join('')}</tr>`).join('')+
+  `<tr><td>План отдела, сделок</td>${S.mon.map((m,i)=>`<td id="pd${i}"></td>`).join('')}</tr><tr><td>Личный план, сделок</td>${S.mon.map((m,i)=>`<td id="pp${i}"></td>`).join('')}</tr></tbody>`;
+ $('mt').querySelectorAll('input').forEach(el=>el.oninput=()=>{const v=Math.max(0,+el.value||0);S.mon[+el.dataset.i][el.dataset.k]=el.dataset.k==='a'?Math.min(95,v):v;upd()});
 }
-const status=p=>p<6?['in','ниже 6%']:p>7?['hi','выше 7%']:p>S.tgt?['wa','выше цели '+nf(S.tgt,1)+'%']:['ok','в цели 6–'+nf(S.tgt,1)+'%'];
-const ranges=['rev','auto','tplan','fx1','fx2','n1','n2','okk','okm','bon','plan','tgt','rmin','rmax','split'];
-const fmt={rev:v=>nf(+v,1)+' млн',auto:v=>v+'%',tplan:v=>nf(+v,1)+' млн',fx1:v=>tys(+v),fx2:v=>tys(+v),n1:v=>v,n2:v=>v,okk:v=>tys(+v),okm:v=>nf(+v,1),bon:v=>nf(+v,2)+'%',plan:v=>nf(+v,1)+' млн',tgt:v=>nf(+v,1)+'%',rmin:v=>v+' млн',rmax:v=>v+' млн',split:v=>v+'%'};
-function tables(){
- $('rt').innerHTML=TH.map((t,i)=>`<tr><td>${LBL[i]}</td><td><input type="number" id="rr${i}" min="0" max="3" step="0.05" value="${S.rr[i]}" aria-label="Ставка РОПа, ${LBL[i]}"></td></tr>`).join('');
- $('mt').innerHTML=TH.map((t,i)=>`<tr><td>${LBL[i]}</td><td><input type="number" id="mr${i}" min="0" max="5" step="0.1" value="${S.mr[i]}" aria-label="Ставка МОПа, ${LBL[i]}"></td><td><input type="number" id="ms${i}" min="0" max="100" step="1" value="${S.ms[i]}" aria-label="Доля команды, ${LBL[i]}"></td></tr>`).join('');
- for(let i=0;i<5;i++){
-  $('rr'+i).oninput=e=>{S.rr[i]=Math.min(3,Math.max(0,+e.target.value||0));off();upd()};
-  $('mr'+i).oninput=e=>{S.mr[i]=Math.min(5,Math.max(0,+e.target.value||0));off();upd()};
-  $('ms'+i).oninput=e=>{S.ms[i]=Math.max(0,+e.target.value||0);off();upd()};
- }
-}
-function sync(){ranges.forEach(k=>{$(k).value=S[k];$('o_'+k).textContent=fmt[k](S[k])});tables()}
-function off(){document.querySelectorAll('#presets button').forEach(b=>b.classList.remove('on'))}
-function curve(){
- const s=$('cv'),W=s.clientWidth,H=s.clientHeight;if(!W)return;
- const L=40,R=30,T=10,B=26,x0=15,x1=90,y1=12,X=v=>L+(v-x0)/(x1-x0)*(W-L-R),Y=v=>T+(1-Math.min(v,y1)/y1)*(H-T-B);
- let d='';for(let v=x0;v<=x1;v+=0.5){d+=(v==x0?'M':'L')+X(v).toFixed(1)+' '+Y(calc(S,v).pct).toFixed(1)}
- const c=calc(S),ticks=W<520?[20,40,60,80]:[20,30,40,50,60,70,80,90];
- s.innerHTML=`<rect x="${L}" y="${Y(S.tgt)}" width="${W-L-R}" height="${Y(6)-Y(S.tgt)}" style="fill:light-dark(#bfe9d2,#1f5a3a);opacity:.8"/>`+
- [0,3,6,9,12].map(v=>`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" style="stroke:var(--line)"/><text x="${L-6}" y="${Y(v)+4}" text-anchor="end" font-size="11" style="fill:var(--muted)">${v}%</text>`).join('')+
- ticks.map(v=>`<text x="${X(v)}" y="${H-8}" text-anchor="middle" font-size="11" style="fill:var(--muted)">${v} млн</text>`).join('')+
- `<path d="${d}" style="fill:none;stroke:var(--acc);stroke-width:2.5"/>`+
- (S.rev>=x0&&S.rev<=x1?`<circle cx="${X(S.rev)}" cy="${Y(c.pct)}" r="6" style="fill:var(--acc);stroke:var(--card);stroke-width:2"/>`:'');
-}
-const HB=[[5,'var(--h0)','до 5%'],[6,'var(--h1)','5–6%'],[7,'var(--h2)','6–7%, коридор'],[8,'var(--h3)','7–8%'],[9,'var(--h4)','8–9%'],[99,'var(--h5)','выше 9%']];
-const hcol=p=>HB.find(b=>p<b[0])[1];
-function heat(c){
- const cx=XS.reduce((a,b)=>Math.abs(b-S.rev)<Math.abs(a-S.rev)?b:a),cy=YS.reduce((a,b)=>Math.abs(b-c.mw)<Math.abs(a-c.mw)?b:a);
- const g=$('hg');g.style.gridTemplateColumns=`3.4em repeat(${XS.length},minmax(0,1fr))`;
- let h='';
- YS.forEach(y=>{h+=`<div class="ax">${nf(y,1)}%</div>`;XS.forEach(x=>{const p=calc(S,x,y).pct;
-  h+=`<button class="hc${x===cx&&y===cy?' cur':''}" data-x="${x}" style="background:${hcol(p)}" title="Выручка ${x} млн, ставка МОПа ${nf(y,1)}% → ФОТ ${nf(p,1)}%" aria-label="Выручка ${x} млн, ставка ${nf(y,1)}%: ФОТ ${nf(p,1)}%">${nf(p,1)}</button>`})});
- h+=`<div></div>`+XS.map(x=>`<div class="ax x">${x}</div>`).join('');
- g.innerHTML=h;
- g.querySelectorAll('.hc').forEach(b=>b.onclick=()=>{S.rev=+b.dataset.x;off();sync();upd();document.querySelector('.res').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});
- $('hleg').innerHTML=HB.map(b=>`<span><i style="background:${b[1]}"></i>${b[2]}</span>`).join('')+'<span class="muted">по горизонтали — выручка, млн ₽; рамка — текущий расчёт</span>';
- // выводы
- const at=v=>calc(S,undefined,v).pct;
- let br=null;for(let r=1.5;r<=5.001;r+=0.05){if(at(r)>7){br=r;break}}
- const hot=[];YS.forEach(y=>XS.forEach(x=>{if(calc(S,x,y).pct>7)hot.push([x,y])}));
- const hi=hot.filter(h=>h[0]>=30),lw=hot.filter(h=>h[0]<30);
- const parts=[];
- if(hi.length)parts.push(`при выручке от 30 млн — только если средняя ставка МОПов <b>${nf(Math.min(...hi.map(h=>h[1])),1)}%</b> и выше, то есть почти вся команда в верхних грейдах`);
- if(lw.length)parts.push(`при выручке ${Math.max(...lw.map(h=>h[0]))} млн и ниже — уже со ставки <b>${nf(Math.min(...lw.map(h=>h[1])),1)}%</b>: оклады и ОКК съедают долю`);
- $('find').innerHTML=`<b>Что видно на карте</b>
-  <p>Сейчас: ФОТ <b>${nf(c.pct,1)}%</b> при выручке ${nf(S.rev,1)} млн и средней ставке МОПа ${nf(c.mw,2)}%.</p>
-  <p>${hot.length?`За 7% выходят ${hot.length} клеток из ${XS.length*YS.length}: ${parts.join('; ')}.`:'Ни одна клетка не выходит за 7% — запас прочности есть во всём диапазоне.'}</p>
-  <p>${br?`При текущей выручке коридор ломается, если средняя ставка МОПов дойдёт до <b>${nf(br,2)}%</b>.`:'При текущей выручке даже ставка МОПов 5% у всех не выводит ФОТ за 7%.'}</p>
-  <p>Зубцы на карте — переходы грейда РОПа на 61, 81, 101 и 121% выполнения плана. Защита от перерасхода — личные планы МОПов, которые в сумме дают план команды.</p>`;
-}
-function stackHTML(c,scale){return c.items.filter(i=>i[1]>0).map(i=>`<div title="${i[0]}" style="width:${i[1]/c.rev*100/scale*100}%;background:${i[2]}"></div>`).join('')}
-function variants(){
- $('chips').innerHTML=V.map((v,i)=>`<span class="chip"><button data-l="${i}" title="Загрузить в расчёт">${esc(v.name)}</button><button class="x" data-d="${i}" aria-label="Удалить вариант ${esc(v.name)}">×</button></span>`).join('');
- $('chips').querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{S=clone(V[+b.dataset.l].s);off();sync();upd();toast('Вариант «'+V[+b.dataset.l].name+'» загружен в расчёт')});
- $('chips').querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{const i=+b.dataset.d;lastDel={i,v:V[i]};V.splice(i,1);saveV();upd();toast('Вариант удалён',true)});
- const rows=[{name:'Сейчас',s:S,now:true},...V],cs=rows.map(r=>calc(r.s));
- if(!V.length){$('cmp').innerHTML='<div class="empty">Пока нет сохранённых вариантов. Сохрани текущий расчёт, поменяй ползунки — и здесь появятся полосы ФОТ рядом друг с другом и таблица отличий.</div>';$('ctab').innerHTML='';$('swipe').hidden=true;return}
- const scale=Math.max(8,...cs.map(c=>c.pct+.5));$('swipe').hidden=false;
- $('cmp').innerHTML=rows.map((r,i)=>`<div class="cr"><span class="nm" title="${esc(r.name)}">${esc(r.name)}</span><div class="track"><div class="sb" style="width:100%">${stackHTML(cs[i],scale)}</div><span class="l6" style="left:${6/scale*100}%"></span><span class="l7" style="left:${7/scale*100}%"></span></div><span class="pc" style="color:${cs[i].pct>7?'var(--bad)':cs[i].pct>=6?'var(--ok)':'var(--acc)'}">${nf(cs[i].pct,1)}%</span></div>`).join('')+
-  `<p class="muted sm">Пунктир — границы коридора 6% и 7%. Цвета полос — как в разбивке наверху.</p>`;
- const R=[
-  ['Выручка, млн',c=>c.rev/1e6,v=>nf(v,1),0],
-  ['Выполнение плана',c=>c.ful,v=>nf(v,0)+'%',0],
-  ['ФОТ ОП, %',c=>c.pct,v=>nf(v,2)+'%',1],
-  ['ФОТ ОП, тыс.',c=>c.tot/1e3,v=>Math.round(v).toLocaleString('ru-RU'),1],
-  ...[0,1,2,3,4].map(k=>[cs[0].items[k][0]+', тыс.',c=>c.items[k][1]/1e3,v=>Math.round(v).toLocaleString('ru-RU'),1]),
-  ['Средняя ставка МОПа',c=>c.mw,v=>nf(v,2)+'%',0],
-  ['Доход РОПа, тыс.',c=>c.items[0][1]/1e3,v=>Math.round(v).toLocaleString('ru-RU'),0],
-  ['Средний доход МОПа, тыс.',c=>c.mop/1e3,v=>Math.round(v).toLocaleString('ru-RU'),0]];
- $('ctab').innerHTML=`<thead><tr><th>Показатель</th>${rows.map(r=>`<th>${esc(r.name)}</th>`).join('')}</tr></thead><tbody>`+
-  R.map(([n,f,fm,cost])=>`<tr><td>${n}</td>${cs.map((c,i)=>{const v=f(c),d=v-f(cs[0]);if(i===0||Math.abs(d)<1e-6)return`<td>${fm(v)}</td>`;
-   const cls=cost?(d>0?'up':'dn'):'';return`<td class="${cls}">${fm(v)}<small>${d>0?'+':'−'}${fm(Math.abs(d))}</small></td>`}).join('')}</tr>`).join('')+'</tbody>';
-}
-function solve(){
- const p=Object.assign({},S,{fx1:0,fx2:0});let best=Infinity,at=S.rmin;
- for(let r=S.rmin;r<=Math.max(S.rmin,S.rmax)+1e-9;r+=0.5){const c=calc(p,r),room=S.tgt/100*c.rev-c.tot;if(room<best){best=room;at=r}}
- const e=elig(S)||1e-9,k=S.split/100,X=best/((S.n1*k+S.n2*(1-k))*e),d=Math.floor(X*k/500)*500,j=Math.floor(X*(1-k)/500)*500;
- return{fund:best,at,d,j,per:d+j};
-}
-function report(){
- const c=calc(S),lines=[
- 'Мотивация ОП · декабрь–январь',
- `Выручка ${nf(S.rev,1)} млн ₽, план команды ${nf(S.tplan,1)} млн (выполнение ${nf(c.ful,0)}%), автооплаты ${S.auto}%`,
- `ФОТ ОП: ${nf(c.pct,1)}% = ${mln2(c.tot)} (${status(c.pct)[1]}; цель 6–${nf(S.tgt,1)}% = ${mln2(c.rev*.06)}–${mln2(c.rev*S.tgt/100)})`,
- `Стресс-тест: `+[20,30,40,50,60].map(r=>r+' млн → '+nf(calc(S,r).pct,1)+'%').join(', '),'',
- ...c.items.map(i=>`• ${i[0]}: ${nf(i[1]/c.rev*100,2)}% — ${tys(i[1])}`),'',
- `РОП: ставки ${S.rr.map(x=>nf(x,2)).join(' / ')}%, грейд ${nf(c.gr,2)}% при выполнении ${nf(c.ful,0)}% → ${tys(c.items[0][1])}`,
- `МОП: ставки ${S.mr.map(x=>nf(x,1)).join(' / ')}% по порогам до 60 / 61 / 81 / 101 / 121%, средняя ${nf(c.mw,2)}%`,
- `МОПов ${S.n1} в декабре и ${S.n2} в январе, оклад ${tys(S.fx1)} + ${tys(S.fx2)}`+(S.okThr?` — только при выполнении личного плана от ${S.okThr}% (${nf(elig(S)*100,0)}% команды)`:' — всем')+`; средний доход МОПа ${tys(c.mop)}`,
- `ОКК ${tys(S.okk)} в месяц × ${nf(S.okm,1)} мес.; бонусы и премии ${nf(S.bon,2)}% выручки`];
- if(V.length){lines.push('','Варианты:');V.forEach(v=>{const k=calc(v.s);lines.push(`— ${v.name}: ФОТ ${nf(k.pct,1)}% (${mln2(k.tot)}) при выручке ${nf(v.s.rev,1)} млн; РОП ${tys(k.items[0][1])}, МОП в среднем ${tys(k.mop)}`)})}
- return lines.join('\n');
-}
-let tt;
-function toast(msg,undo){const t=$('toast');t.innerHTML=esc(msg)+(undo?'<button id="undo">Вернуть</button>':'');t.classList.add('show');
- if(undo)$('undo').onclick=()=>{if(lastDel){V.splice(lastDel.i,0,lastDel.v);lastDel=null;saveV();upd()}t.classList.remove('show')};
- clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),undo?5000:2400)}
+function sync(){Object.keys(RANGES).forEach(k=>{$(k).value=S[k];$('o_'+k).textContent=RANGES[k][0](S[k])});
+ [['scheme','scheme'],['mode','mode'],['pig','pig'],['ropBase','ropBase']].forEach(([id,k])=>$(id).querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.v===S[k])));mtable()}
 function upd(){
- const c=calc(S),[cls,txt]=status(c.pct);
- $('tot').textContent=nf(c.pct,1)+'%';
- const st=$('st');st.className='st '+cls;
- st.textContent=c.pct<6?'ниже 6% — запас '+tys(c.rev*.06-c.tot):c.pct>7?'выше 7% — перерасход '+tys(c.tot-c.rev*.07):c.pct>S.tgt?'выше цели на '+tys(c.tot-c.rev*S.tgt/100):txt;
- $('totrub').textContent=`ФОТ ОП ${mln(c.tot)} из ${mln(c.rev)} выручки за декабрь и январь · 6% = ${mln(c.rev*.06)}, 7% = ${mln(c.rev*.07)}`;
- $('mk').style.left=Math.min(100,c.pct*10)+'%';
- $('bar').innerHTML=c.items.filter(i=>i[1]>0).map(i=>`<div title="${i[0]}" style="width:${i[1]/c.tot*100}%;background:${i[2]}"></div>`).join('');
- $('leg').innerHTML=c.items.map(i=>`<div class="li"><i style="background:${i[2]}"></i><span>${i[0]}</span><b>${nf(i[1]/c.rev*100,2)}%</b><em>${tys(i[1]).replace(' ₽','')}</em></div>`).join('');
- $('kHead').textContent=mln(c.items[0][1]);$('kMop').textContent=tys(c.mop);$('kFul').textContent=nf(c.ful,0)+'%';
- const sm=S.ms.reduce((a,b)=>a+b,0);
- $('chkR').textContent=`Выполнение плана ${nf(c.ful,0)}% → грейд ${nf(c.gr,2)}% выручки = ${mln(c.items[0][1])}.`;
- $('chkR').className='chk'+(Math.max(...S.rr)>3?' bad':'');
- $('chkM').textContent=(sm!==100?`Доли команды в сумме ${sm}%, должно быть 100% (расчёт нормирует автоматически). `:'')+`Средневзвешенная ставка ${nf(c.mw,2)}% от личной кассы, максимум ${nf(Math.max(...S.mr),1)}% из 5%.`;
- $('chkM').className='chk'+(sm!==100||Math.max(...S.mr)>5?' bad':'');
- $('planhint').textContent=`Касса через ОП ÷ МОПов = ${nf(c.cash/1e6/Math.max(S.n1,S.n2),2)} млн на человека`;
- const fixPer=S.fx1+S.fx2;
- $('coh').innerHTML=MID.map((m,i)=>`<tr><td>${LBL[i]}</td><td>${m}%</td><td>${nf(S.mr[i],1)}%</td><td><b>${tys((TH[i]>=S.okThr?fixPer:0)+S.mr[i]/100*S.plan*1e6*m/100)}</b>${TH[i]>=S.okThr?'':'<small style="display:block;font-size:12px;color:var(--muted)">без оклада</small>'}</td></tr>`).join('');
- $('band').style.width=Math.max(0,(S.tgt-6)*10)+'%';
- const sc=p=>p<6?'var(--h0)':p<=S.tgt?'var(--h2)':p<=7?'var(--h3)':'var(--h5)';
- $('stress').innerHTML=[20,30,40,50,60].map(r=>{const p=calc(S,r).pct;return`<div style="background:${sc(p)}"><small>${r} млн</small><b>${nf(p,1)}%</b></div>`}).join('');
- const fund=n=>n.toLocaleString('ru-RU');
- const el=elig(S),full=S.n1*S.fx1+S.n2*S.fx2;
- $('fundhint').innerHTML=S.okThr?`Оклад получат <b>${nf(el*100,0)}% команды</b> — те, кто выполнил личный план от ${S.okThr}% (по долям из таблицы МОПов). Окладный фонд: ${tys(full)} если всем, <b>${tys(full*el)}</b> с условием.`:`Оклад получают все. Окладный фонд: ${S.n1} × ${fund(S.fx1)} + ${S.n2} × ${fund(S.fx2)} = <b>${tys(full)}</b>.`;
- document.querySelectorAll('#okseg button').forEach(b=>b.classList.toggle('on',+b.dataset.t===S.okThr));
- const sv=solve();
- $('solve').innerHTML=sv.fund<=0?`<p><b>Оклад не помещается.</b> При выручке ${nf(sv.at,1)} млн проценты РОПа, МОПов, ОКК и бонусы уже съедают ${nf(S.tgt,1)}%. Снизь ставки, бонусный фонд или подними худший сценарий.</p>`:
-  `<p>Максимум на одного МОПа за декабрь и январь вместе${S.okThr?` (получат те, кто выполнил план от ${S.okThr}%)`:''}:</p><span class="num">${tys(sv.per)}</span>
-  <p>Декабрь <b>${tys(sv.d)}</b> + январь <b>${tys(sv.j)}</b>. Фактические выплаты окладов до ${tys(sv.fund)}. Самая тяжёлая точка — выручка ${nf(sv.at,1)} млн: там ФОТ упрётся ровно в ${nf(S.tgt,1)}%.</p>
-  <button class="main" id="apply" style="margin-top:12px">Поставить этот оклад в расчёт</button>`;
- if($('apply'))$('apply').onclick=()=>{S.fx1=sv.d;S.fx2=sv.j;off();sync();upd();toast('Оклад поставлен: '+tys(sv.d)+' + '+tys(sv.j))};
- document.querySelectorAll('#models .mdl').forEach(b=>{const m=MODELS[b.dataset.m];b.classList.toggle('on',JSON.stringify(m.rr)===JSON.stringify(S.rr)&&JSON.stringify(m.mr)===JSON.stringify(S.mr))});
- curve();heat(c);variants();save();
+ const L=launch(S),PR=planRev(S)/1e6;
+ S.mon.forEach((m,i)=>{const D=m.p*(1-m.a/100);$('pd'+i).textContent=Math.round(D);$('pp'+i).textContent=nf(D/m.n,1)});
+ $('fhint').textContent=`План запуска по месяцам: ${nf(PR,1)} млн (${S.mon.reduce((a,m)=>a+m.p,0)} продаж × ${rub(S.chk)}). Сейчас ${nf(S.F/PR*100,0)}% плана.`;
+ $('tot').textContent=nf(L.pct,1)+'%';const st=$('st'),c=stc(L.pct);st.className='st '+c;
+ st.textContent=c==='hi'?'выше потолка 7% на '+tys(L.sum-L.rev*.07):c==='wa'?'в рамке 6–7%':'ниже 6% — запас до 7%: '+mln(L.rev*.07-L.sum);
+ $('totrub').textContent=`Весь отдел продаж ${mln(L.sum)} из ${mln(L.rev)} выручки (на счёт ${mln(L.cash)}). Потолок 7% = ${mln(L.rev*.07)}.`+(L.leftover>0?` Не открытые копилки ${tys(L.leftover)} не выплачены.`:'');
+ $('mk').style.left=Math.min(100,L.pct*10)+'%';
+ $('bar').innerHTML=L.items.filter(i=>i[1]>0).map(i=>`<div title="${i[0]}" style="width:${i[1]/L.sum*100}%;background:${COL[i[0]]}"></div>`).join('');
+ $('leg').innerHTML=L.items.filter(i=>i[1]>0).map(i=>`<div class="li"><i style="background:${COL[i[0]]}"></i><span>${i[0]}</span><b>${nf(i[1]/L.rev*100,2)}%</b><em>${tys(i[1])}</em></div>`).join('');
+ $('months').innerHTML=L.months.map((o,i)=>`<div><small>${MN[i]} · ${mln(o.rev)}</small><b class="${o.pct>7?'bad':''}">${nf(o.pct,1)}%</b><small>${o.dept?'копилка открыта':'копилка закрыта'}</small></div>`).join('');
+ const SF=[30,50,100,150,200];
+ $('stress').innerHTML=SF.map(f=>{const p=launch(S,f).pct;return`<div style="background:${p>7?'var(--badt)':p>=6?'var(--wat)':'var(--okt)'}"><small>${f} млн</small><b>${nf(p,1)}%</b></div>`}).join('');
+ $('kMop').textContent=tys(L.avg);$('kTop').textContent=tys(L.top);$('kRop').textContent=mln(L.rop);
+ // подсказки
+ $('schemeHint').textContent=S.scheme==='max'?'Как у Олега: менеджер получает процент, но не меньше несгораемой суммы. Продаёт много — гарантия не нужна и ничего не стоит.':'Как у Наташи: фикс сверху к проценту при выполнении стандартов.';
+ $('pigHint').textContent=S.pig==='dbl'?'Отдел сделал план месяца — копилка открывается и делится поровну на всех, кто доработал месяц. Весь запуск сделал план — монеты месяца удваиваются. Не открылась — переходит в следующий месяц.':'Как проговорили на созвоне: монеты менеджеров открываются планом отдела, монеты с каждой автооплаты — планом всего запуска. Не открылась — переходит в следующий месяц.';
+ // обрыв
+ const fb=L.months[2],m=S.mon[2],pp=Math.ceil(fb.pp-1e-9),a=pay(S,m,pp-1,fb.pp,true).tot,b=pay(S,m,pp,fb.pp,true).tot;
+ const cl=$('cliff');if(S.mode==='all'&&b-a>10000){cl.hidden=false;cl.textContent=`Обрыв на личном плане: в феврале ${pp-1} ${pl3(pp-1,'сделка','сделки','сделок')} — ${tys(a)}, ${pp} — ${tys(b)} Одна сделка даёт +${tys(b-a)}: будут спорить на границе и переносить сделки между месяцами. Мягче — «только сверх плана».`}else cl.hidden=true;
+ three();monTab(L);exTab(L);rvTab();peakTab();variants();save();
 }
-ranges.forEach(k=>$(k).addEventListener('input',e=>{S[k]=+e.target.value;$('o_'+k).textContent=fmt[k](S[k]);off();upd()}));
-document.querySelectorAll('#presets button').forEach(b=>b.onclick=()=>{S=Object.assign(clone(BASE),clone(PRE[b.dataset.p]));document.querySelectorAll('#presets button').forEach(x=>x.classList.toggle('on',x===b));sync();upd()});
-document.querySelectorAll('#models .mdl').forEach(b=>b.onclick=()=>{Object.assign(S,clone(MODELS[b.dataset.m]));off();sync();upd();toast('Модель: '+b.querySelector('b').textContent)});
-document.querySelectorAll('#okseg button').forEach(b=>b.onclick=()=>{S.okThr=+b.dataset.t;off();upd()});
-$('reset').onclick=()=>{S=clone(BASE);document.querySelectorAll('#presets button').forEach((x,i)=>x.classList.toggle('on',i===0));sync();upd()};
-function doSave(){let n=$('vname').value.trim();if(!n)n='Вариант '+(V.length+1);if(V.length>=8){toast('Не больше 8 вариантов — удали лишний');return}
- V.push({name:n,s:clone(S)});saveV();$('vname').value='';upd();toast('Сохранено: '+n)}
-$('vsave').onclick=doSave;$('vname').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();doSave()}});
+function three(){
+ const g=S.mon.map(m=>tys(m.g)).join(' / ');
+ const l1=S.scheme==='max'?`Каждый месяц ты получаешь <em>${nf(S.r1,1)}% с денег, пришедших от твоих сделок</em>, и, если держишь стандарты, — <em>не меньше несгораемой суммы</em> (${g} по месяцам).`:`Каждый месяц ты получаешь <em>фикс</em> (${g} по месяцам) за стандарты и <em>${nf(S.r1,1)}% с денег, пришедших от твоих сделок</em>.`;
+ const l2=S.mode==='all'?`Выполнил личный план — получаешь <em>${nf(S.r2,1)}% со всех своих сделок</em> месяца.`:`Выполнил личный план — каждая сделка сверх него приносит <em>${nf(S.r2,1)}%</em> вместо ${nf(S.r1,1)}%.`;
+ const l3=`С каждой продажи отдела в общую копилку падает <em>${rub(S.coin)}</em>. Отдел сделал план месяца — копилка открывается и делится поровну на подарки; `+(S.pig==='dbl'?'весь запуск сделал план — <em>копилка удваивается</em>.':'весь запуск сделал план — в неё добавляются <em>монеты со всех автооплат</em>.');
+ $('three').innerHTML=[l1,l2,l3].map(x=>`<li><span>${x}</span></li>`).join('');
+}
+function monTab(L){
+ const R=[['Выручка',o=>mln(o.rev)],['Продаж всего / через менеджеров',o=>`${Math.round(o.T)} / ${Math.round(o.O)}`],['Выполнение плана отдела',o=>`<span class="${o.f>=1?'ok':''}">${nf(o.f*100,0)}%</span>`],['Личный план выполнят',o=>nf(o.ach*100,0)+'% команды'],
+  ...L.items.map((it,j)=>[it[0],o=>tys(o.items[j][1])]),['Итого',o=>tys(o.sum)],['% выручки',o=>`<b class="${o.pct>7?'bad':''}">${nf(o.pct,1)}%</b>`]];
+ const tt=[mln(L.rev),`${Math.round(L.months.reduce((a,o)=>a+o.T,0))} / ${Math.round(L.months.reduce((a,o)=>a+o.O,0))}`,'','',...L.items.map(i=>tys(i[1])),tys(L.sum),`<b>${nf(L.pct,1)}%</b>`];
+ $('mon').innerHTML=`<thead><tr><th></th>${MN.map(x=>`<th>${x}</th>`).join('')}<th>Запуск</th></tr></thead><tbody>`+R.map(([t,f],k)=>`<tr${t==='Итого'?' class="tot"':''}><td>${t}</td>${L.months.map(o=>`<td>${f(o)}</td>`).join('')}<td>${tt[k]}</td></tr>`).join('')+'</tbody>';
+ const hi=L.months.filter(o=>o.pct>7).map(o=>MN[L.months.indexOf(o)].toLowerCase());
+ $('monNote').textContent=(hi.length?`В месяце ${hi.join(', ')} доля выше 7%: фиксированные части тяжелеют, когда продаж мало. `:'')+'Рамку 7% держим по запуску целиком, как договорились. Директ сюда не входит.';
+}
+function exTab(L){
+ const C=[['70% личного плана, отдел не сделал',.7,0],['Личный план, отдел не сделал',1,0],['70% личного плана, отдел сделал',.7,1],['Личный план и план отдела',1,1],['Личный, отдела и всего запуска',1,2],['Перевыполнил на 25%, всё сделано',1.25,2],['Не держит стандарты, 50% плана',.5,-1]];
+ const cell=(i,x,g)=>{const m=S.mon[i],D=m.p*(1-m.a/100),pp=D/m.n,d=pp*x,a=pay(S,m,d,pp,g>=0).tot;
+  const sh=g>0?(D*S.coin+(g===2?(S.pig==='dbl'?D*S.coin:(m.p-D)*S.coin):0))/m.n:0;return{a,sh,d}};
+ let h=`<thead><tr><th>Исход</th>${MN.map(x=>`<th>${x}</th>`).join('')}<th>За запуск</th><th>В месяц</th></tr></thead><tbody>`;
+ C.forEach(([t,x,g])=>{let sa=0,ss=0;const cs=[0,1,2].map(i=>{const c=cell(i,x,g);sa+=c.a;ss+=c.sh;return`<td>${tys(c.a)}<small>${Math.round(c.d)} ${pl3(Math.round(c.d),'сделка','сделки','сделок')}${c.sh?` · +${tys(c.sh)} подарки`:''}</small></td>`});
+  h+=`<tr><td>${t}</td>${cs.join('')}<td><b>${tys(sa)}</b>${ss?`<small>+${tys(ss)} подарки</small>`:''}</td><td>${tys(sa/2.5)}</td></tr>`});
+ $('ex').innerHTML=h+'</tbody>';
+ $('exNote').textContent='Деньги — гарантия и процент, подарки — доля открытой копилки. Личный план по месяцам: '+S.mon.map((m,i)=>`${MW[i]} ${nf(m.p*(1-m.a/100)/m.n,0)}`).join(', ')+' сделок. «В месяц» — за 2,5 месяца работы (декабрь с 15.12).';
+ const c1=[0,1,2].map(i=>cell(i,1,1).a),tot=c1.reduce((a,b)=>a+b,0);
+ $('olegNote').textContent=`Как предлагал Олег — доход за весь запуск: менеджер с личным планом и планом отдела получит ${tys(tot)} деньгами, из них ${nf(c1[2]/tot*100,0)}% в феврале. В прошлый раз полный менеджер получил 265–312 тыс. за запуск, около 90 тыс. в месяц.`;
+}
+function rvTab(){
+ const PR=planRev(S)/1e6,list=[30,50,75,100,Math.round(PR*10)/10,150,200,250].filter((v,i,a)=>a.indexOf(v)===i).sort((a,b)=>a-b);
+ $('rv').innerHTML='<thead><tr><th>Выручка запуска</th><th>Отделу всего</th><th>% выручки</th><th>Копилки</th><th>Менеджер в среднем, в месяц</th><th>Лучший в феврале</th></tr></thead><tbody>'+
+  list.map(f=>{const L=launch(S,f),isP=Math.abs(f-PR)<.06;return`<tr${isP?' class="tot"':''}><td>${isP?'<b>'+nf(f,1)+' млн — план</b>':f+' млн'}</td><td>${mln(L.sum)}</td><td class="${L.pct>7?'bad':L.pct>=6?'wa':'ok'}"><b>${nf(L.pct,1)}%</b></td><td>${L.pig?tys(L.pig):'закрыты'}</td><td>${tys(L.avg)}</td><td>${tys(L.top)}</td></tr>`}).join('')+'</tbody>';
+}
+function peakTab(){
+ const m=S.mon[2],A=[15,30,40,m.a].filter((v,i,a)=>a.indexOf(v)===i),DL=[[42,'42 — прошлый пик'],[35,'35 — работаем эффективнее'],[30,'30 — новая команда'],[22,'22 — норма 2,5 млн на человека']];
+ $('peakNote').textContent=`Февраль, ${m.p} продаж по плану. Сначала считаем пик, потом шаг назад: в декабре около половины февральской команды. Сейчас в модели — ${m.n} человек.`;
+ $('peak').innerHTML=`<thead><tr><th>Сделок на менеджера в месяц</th>${A.map(a=>`<th>автооплаты ${a}%${a===m.a?' (в модели)':''}</th>`).join('')}</tr></thead><tbody>`+
+  `<tr><td>Через менеджеров</td>${A.map(a=>`<td>${Math.round(m.p*(1-a/100))}</td>`).join('')}</tr>`+
+  DL.map(([d,t])=>`<tr><td>${t}</td>${A.map(a=>`<td>${Math.ceil(m.p*(1-a/100)/d)}</td>`).join('')}</tr>`).join('')+
+  `<tr><td>Декабрь — половина команды при 30</td>${A.map(a=>`<td>${Math.ceil(m.p*(1-a/100)/30/2)}</td>`).join('')}</tr></tbody>`;
+}
+function variants(){
+ $('chips').innerHTML=V.map((v,i)=>`<span class="chip"><button data-l="${i}">${esc(v.name)}</button><button data-d="${i}" aria-label="Удалить ${esc(v.name)}">×</button></span>`).join('');
+ $('chips').querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{S=Object.assign(clone(BASE),clone(V[+b.dataset.l].s));sync();upd();toast('Загружен вариант «'+V[+b.dataset.l].name+'»')});
+ $('chips').querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{V.splice(+b.dataset.d,1);saveV();upd()});
+ if(!V.length){$('vt').innerHTML='';return}
+ const rows=[{name:'Сейчас',s:S},...V],Ls=rows.map(r=>launch(r.s));
+ const R=[['Выручка',L=>mln(L.rev)],['Отдел продаж, %',L=>`<b class="${L.pct>7?'bad':''}">${nf(L.pct,1)}%</b>`],['Отдел продаж, ₽',L=>mln(L.sum)],['При 50 млн',(L,r)=>nf(launch(r.s,50).pct,1)+'%'],['Менеджер в месяц',L=>tys(L.avg)],['Лучший в феврале',L=>tys(L.top)],['РОП',L=>tys(L.rop)],['Копилки',L=>tys(L.pig)]];
+ $('vt').innerHTML=`<thead><tr><th></th>${rows.map(r=>`<th>${esc(r.name)}</th>`).join('')}</tr></thead><tbody>`+R.map(([t,f])=>`<tr><td>${t}</td>${Ls.map((L,i)=>`<td>${f(L,rows[i])}</td>`).join('')}</tr>`).join('')+'</tbody>';
+}
+function loadV(){try{const v=JSON.parse(localStorage.getItem(VKEY)||'[]');if(Array.isArray(v))return v.filter(x=>x&&x.s&&x.s.mon).map(x=>({name:String(x.name||'Вариант'),s:x.s}))}catch(e){}return[]}
+function saveV(){try{localStorage.setItem(VKEY,JSON.stringify(V))}catch(e){}}
+let tt;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),2400)}
+function report(){
+ const L=launch(S),tx=$('three').innerText.split('\n').filter(Boolean);
+ return['Мотивация отдела продаж — сводная модель запуска',
+ `Выручка ${mln(L.rev)} ₽, на счёт ${mln(L.cash)} (комиссии ${nf(S.bank,1)}%). Весь отдел продаж: ${nf(L.pct,1)}% = ${mln(L.sum)} (потолок 7%).`,
+ 'По месяцам: '+L.months.map((o,i)=>`${MW[i]} ${nf(o.pct,1)}%`).join(', ')+'.',
+ 'Стресс-тест: '+[30,50,100,150,200].map(f=>`${f} млн → ${nf(launch(S,f).pct,1)}%`).join(', ')+'.','',
+ 'Статьи за запуск:',...L.items.filter(i=>i[1]>0).map(i=>`• ${i[0]}: ${nf(i[1]/L.rev*100,2)}% — ${tys(i[1])}`),'',
+ 'Команда: '+S.mon.map((m,i)=>`${MW[i]} ${m.n}`).join(', ')+`. Менеджер в среднем ${tys(L.avg)} в месяц, лучший в феврале ${tys(L.top)}.`,'',
+ 'Мотивация в трёх предложениях:',...tx.map((x,i)=>`${i+1}. ${x.replace(/^\d+\s*/,'')}`)].join('\n')}
+Object.keys(RANGES).forEach(k=>$(k).addEventListener('input',e=>{S[k]=+e.target.value;$('o_'+k).textContent=RANGES[k][0](S[k]);upd()}));
+[['scheme','scheme'],['mode','mode'],['pig','pig'],['ropBase','ropBase']].forEach(([id,k])=>$(id).querySelectorAll('button').forEach(b=>b.onclick=()=>{S[k]=b.dataset.v;sync();upd()}));
+$('fpre').querySelectorAll('button').forEach(b=>b.onclick=()=>{S.F=b.dataset.f==='plan'?Math.round(planRev(S)/1e5)/10:+b.dataset.f;sync();upd()});
+$('pre').querySelectorAll('button').forEach(b=>b.onclick=()=>{const P=clone(PRESETS[b.dataset.p]);S=clone(BASE);const g=P.g;delete P.g;Object.assign(S,P);if(g)g.forEach((v,i)=>S.mon[i].g=v);sync();upd();toast('Схема: '+b.textContent)});
+$('reset').onclick=()=>{S=clone(BASE);sync();upd();toast('Сброшено к базе')};
+$('vsave').onclick=()=>{const n=$('vname').value.trim()||'Вариант '+(V.length+1);if(V.length>=8){toast('Не больше 8 вариантов');return}V.push({name:n,s:clone(S)});saveV();$('vname').value='';upd();toast('Сохранено: '+n)};
+$('vname').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('vsave').click()}});
 $('toSave').onclick=()=>{$('variants').scrollIntoView({behavior:'smooth'});setTimeout(()=>$('vname').focus(),400)};
-$('copy').onclick=()=>{const t=report(),fb=$('fallback');
- const show=()=>{fb.hidden=false;fb.value=t;fb.focus();fb.select();toast('Скопируй текст из поля ниже')};
- try{navigator.clipboard.writeText(t).then(()=>{fb.hidden=true;toast('Отчёт скопирован — вставляй в Telegram')},show)}catch(e){show()}};
+$('copy').onclick=()=>{const t=report(),fb=$('fallback');const show=()=>{fb.hidden=false;fb.value=t;fb.focus();fb.select();toast('Скопируй текст из поля')};
+ try{navigator.clipboard.writeText(t).then(()=>{fb.hidden=true;toast('Отчёт скопирован')},show)}catch(e){show()}};
 S=load();V=loadV();sync();upd();
-const ro=new ResizeObserver(curve);ro.observe($('cv'));
 }
 </script>
 </body></html>
