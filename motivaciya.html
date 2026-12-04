@@ -66,6 +66,14 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(-
 .lines .tot{font-weight:800}
 .pigcard{background:linear-gradient(180deg,var(--warmt),var(--card) 70%);border-color:light-dark(#ffd2b0,#5a3218)}
 .fig{position:relative;height:220px}.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.pigbox{position:relative;height:250px;margin-top:6px}
+.pg{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center bottom}
+.pg.base{filter:grayscale(1) brightness(1.15);opacity:.28}
+.pg.fill{transition:clip-path .45s cubic-bezier(.2,.8,.2,1),filter .3s}
+.pigbox.open .pg.fill{filter:drop-shadow(0 0 14px light-dark(rgba(15,138,75,.45),rgba(79,209,140,.4)))}
+.pigtag{position:absolute;left:50%;top:58%;transform:translate(-50%,-50%);font:800 20px "Unbounded",sans-serif;background:var(--card);color:var(--ink);padding:6px 14px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.12);white-space:nowrap}
+.pigbox .fig{position:absolute;inset:0;height:auto}
+@media(prefers-reduced-motion:reduce){.pg.fill{transition:none}}
 .badge{display:inline-flex;align-items:center;min-height:28px;padding:0 11px;border-radius:999px;font-weight:800;font-size:13px;background:var(--acc-t);color:var(--muted)}
 .badge.ok{background:var(--okt);color:var(--ok)}
 .tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
@@ -120,7 +128,7 @@ details p{margin-top:8px;color:var(--muted)}
  <div class="card pigcard" aria-label="Копилка отдела">
   <h2>Копилка отдела</h2>
   <div class="tabs" id="ptabs"></div>
-  <div class="fig"><svg id="pig" role="img" aria-label="Копилка наполняется с каждой продажей отдела"></svg></div>
+  <div class="pigbox" id="pigbox"><img class="pg base" id="pigBase" src="https://d8j0ntlcm91z4.cloudfront.net/user_3MSAEQbenZDc7I7UAkD3eFRaXc9/hf_20261204_085800_64584039-0b01-4341-9781-5aa31134ac7c.png" alt=""><img class="pg fill" id="pigFill" src="https://d8j0ntlcm91z4.cloudfront.net/user_3MSAEQbenZDc7I7UAkD3eFRaXc9/hf_20261204_085800_64584039-0b01-4341-9781-5aa31134ac7c.png" alt="Копилка отдела наполняется по мере выполнения плана"><span class="pigtag" id="pigTag"></span><div class="fig" id="pigFig" hidden><svg id="pig" role="img" aria-label="Копилка наполняется с каждой продажей отдела"></svg></div></div>
   <div class="row" style="margin-top:4px"><label for="dept">Отдел выполнил план месяца на</label><output id="o_dept"></output><input type="range" id="dept" min="0" max="150" step="1" value="100"></div>
   <div class="checks"><label><input type="checkbox" id="pLau" checked>Весь запуск сделал план (×1,5)</label></div>
   <p style="margin-top:14px"><span class="badge" id="pBadge"></span></p>
@@ -267,12 +275,16 @@ let PM=2;
 $('ptabs').innerHTML=M.map((m,i)=>`<button data-i="${i}" class="${i===PM?'on':''}">${m.t}</button>`).join('');
 $('ptabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{PM=+b.dataset.i;$('ptabs').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));pig()});
 $('dept').oninput=pig;$('pLau').onchange=pig;
+let imgOK=true;
+$('pigBase').addEventListener('error',()=>{imgOK=false;$('pigBase').hidden=true;$('pigFill').hidden=true;$('pigFig').hidden=false;$('pigTag').hidden=true;pig()});
 function pig(){
  const m=M[PM],f=+$('dept').value/100,open=f>=1,lau=$('pLau').checked&&open,coins=m.opM*f*C.coin/100,sum=coins*(lau?C.mult:1);
  $('o_dept').textContent=nf(f*100)+'%';
  const b=$('pBadge');b.className='badge'+(open?' ok':'');b.textContent=open?(lau?'открыта, ×1,5 за план запуска':'открыта'):'закрыта — копится до плана отдела';
  $('pLines').innerHTML=`<div><i style="background:var(--warm)"></i><span>В копилке: ${nf(m.D*f)} продаж × 0,5% денег</span><b>${rub(sum)}</b></div>`+
   `<div><i></i><span>На каждого из ${m.n} менеджеров</span><b>${open?rub(sum/m.n):'—'}</b></div>`;
+ $('pigTag').textContent=lau?'×1,5':nf(f*100)+'%';$('pigbox').classList.toggle('open',open);
+ if(imgOK){$('pigFill').style.clipPath=`inset(${(1-Math.min(f,1))*100}% 0 0 0)`;return}
  const s=$('pig'),W=s.clientWidth,H=s.clientHeight;if(!W)return;
  const k=Math.min(W/340,H/220),cx=W/2-8*k,cy=H/2+12*k,rx=118*k,ry=78*k,lv=Math.min(f,1),y1=cy+ry-2*ry*lv;
  s.innerHTML=`<defs><clipPath id="pb"><ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}"/></clipPath></defs>
