@@ -129,7 +129,7 @@ textarea{width:100%;min-height:200px;margin-top:12px;font:14px/1.5 "Manrope",san
 
 <div class="ctl">
  <div class="card"><h2>Готовые схемы</h2>
-  <div class="seg" id="pre"><button data-p="rec">Рекомендую: 3 → 4 → 5%</button><button data-p="nat">Как у Наташи: 2% → 3%</button><button data-p="old">Как в прошлый раз: 40 тыс. + 2%</button></div>
+  <div class="seg" id="pre"><button data-p="rec">Рекомендую: 4 → 5 → 6%</button><button data-p="nat">Как у Наташи: 2% → 3%</button><button data-p="old">Как в прошлый раз: 40 тыс. + 2%</button></div>
   <p class="hint" style="margin-top:8px">Все схемы считаются по одним правилам: деньги на счёте, автооплаты 20 / 25 / 30%, РОП от денег отдела продаж, предохранитель 7%.</p>
  </div>
 
@@ -226,21 +226,22 @@ textarea{width:100%;min-height:200px;margin-top:12px;font:14px/1.5 "Manrope",san
    <li><span class="tag d">решено</span>База процента менеджеров — деньги на счёте.</li>
    <li><span class="tag d">решено</span>РОП — процент только от денег, прошедших через отдел продаж.</li>
    <li><span class="tag d">решено</span>Автооплаты: декабрь 20%, январь 25%, февраль 30%.</li>
+   <li><span class="tag d">решено</span>План запуска — 100 млн (около 72 млн через отдел), разброс ±20%. Команда: 8 менеджеров в декабре–январе, до 20 в феврале.</li>
+   <li><span class="tag d">решено</span>Ставки менеджеров 4 / 5 / 6% ступенями; копилка 0,25%.</li>
    <li><span class="tag d">решено</span>Процент привязан к личному плану: продаёшь больше — ставка выше.</li>
-   <li><span class="tag d">решено</span>Общая копилка, которую видит весь отдел: 0,6% от денег каждой продажи менеджера, на подарки; план запуска умножает копилку месяца на 1,5 — третий уровень мотивации.</li>
+   <li><span class="tag d">решено</span>Общая копилка, которую видит весь отдел: 0,25% от денег каждой продажи менеджера, на подарки; план запуска умножает копилку месяца на 1,5 — третий уровень мотивации.</li>
    <li><span class="tag d">решено</span>Рамка 6–7% считается от продаж через отдел продаж, как в прошлый раз (свой отдел — 6,0%).</li>
    <li><span class="tag d">решено</span>Несгораемая сумма — не оклад: минимум за стандарты, а не плата за присутствие.</li>
    <li><span class="tag d">решено</span>Отдел продаж не выше 7% от продаж отдела при любой выручке и при 6–40 менеджерах (предохранитель).</li>
    <li><span class="tag d">решено</span>Один РОП до 3%; несколько РОПов делят ту же шкалу по своим группам.</li>
-   <li><span class="tag d">решено</span>Несгораемая: 45 тыс. за декабрь и январь вместе, 55 тыс. за февраль.</li>
-   <li><span class="tag d">решено</span>ОКК в мотивацию не входит — его заменяет нейросеть. Освободившиеся деньги ушли в несгораемую (было 40 / 50 тыс.) и копилку (было 0,5%).</li>
+   <li><span class="tag d">решено</span>Несгораемая: 40 тыс. за декабрь и январь вместе, 50 тыс. за февраль.</li>
+   <li><span class="tag d">решено</span>ОКК в мотивацию не входит — его заменяет нейросеть.</li>
    <li><span class="tag d">решено</span>Декабрь и январь — один период: ступени менеджеров и ставка РОПа считаются по общему плану двух месяцев. Переносить оплаты между месяцами бессмысленно.</li>
    <li><span class="tag d">решено</span>Шкала РОПа плавная: 2% до 80% плана отдела, дальше +0,05 п.п. за каждый 1% плана, 3% от 100%. Скачков нет.</li>
    <li><span class="tag d">решено</span>Директ — отдельный бюджет.</li>
   </ul></div>
   <div><h3>Осталось решить — в модели стоит база</h3><ul class="list">
    <li><span class="tag o">открыто</span>Комиссии банка и рассрочек: сколько вычитаем (база 10%).</li>
-   <li><span class="tag o">открыто</span>Ступени и ставки: 3 / 4 / 5% или другие.</li>
    <li><span class="tag o">открыто</span>Нормы стандартов в ДИ, за которые платим несгораемую.</li>
    <li><span class="tag o">открыто</span>Кто утверждает план отдела: Олег или Кристина, не РОП.</li>
    <li><span class="tag o">открыто</span>План декабря и января, размер февральской команды.</li>
@@ -265,10 +266,10 @@ textarea{width:100%;min-height:200px;margin-top:12px;font:14px/1.5 "Manrope",san
 {
 const GR=[[.10,.6],[.25,.8],[.30,.95],[.20,1.1],[.15,1.3]],KK=GR.reduce((a,g)=>a+g[0]*g[1],0);
 const MN=['Декабрь','Январь','Февраль'],MW=['декабрь','январь','февраль'],MF=[0.5,1,1],PER=[[0,1],[2]],PN=['Декабрь–январь','Февраль'];
-const BASE={F:131.4,chk:114250,bank:10,mon:[{p:200,a:20,n:8},{p:133,a:25,n:8},{p:817,a:30,n:17}],G1:45000,G2:55000,
- ra:3,rb:4,rc:5,mode:'marg',scheme:'max',std:90,coin:0.6,pig:'dbl',mult:1.5,rop1:2,rop2:2.5,rop3:3,cap:7};
+const BASE={F:100,chk:114250,bank:10,mon:[{p:152,a:20,n:8},{p:101,a:25,n:8},{p:622,a:30,n:20}],G1:40000,G2:50000,
+ ra:4,rb:5,rc:6,mode:'marg',scheme:'max',std:90,coin:0.25,pig:'dbl',mult:1.5,rop1:2,rop2:2.5,rop3:3,cap:7};
 const PRESETS={rec:{},nat:{ra:2,rb:2,rc:3,mode:'all',scheme:'fix',std:100,G1:25000,G2:25000,rop1:2,rop2:2,rop3:2},old:{ra:2,rb:2,rc:2,mode:'all',scheme:'fix',std:100,coin:0,G1:60000,G2:40000,rop1:1,rop2:1,rop3:1}};
-const KEY='motivModel9',VKEY='motivModelV5';
+const KEY='motivModel10',VKEY='motivModelV5';
 const $=id=>document.getElementById(id);
 const clone=o=>JSON.parse(JSON.stringify(o));
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -342,7 +343,7 @@ function upd(){
  $('leg').innerHTML=L.items.filter(i=>i[1]>0).map(i=>`<div class="li"><i style="background:${COL[i[0]]}"></i><span>${i[0]}</span><b>${nf(i[1]/L.opRev*100,2)}%</b><em>${tys(i[1])}</em></div>`).join('');
  $('months').style.gridTemplateColumns='repeat(2,minmax(0,1fr))';
  $('months').innerHTML=L.per.map(o=>`<div><small>${o.name} · продажи отдела ${mln(o.opRev)}</small><b class="${o.pct>7.05?'bad':''}">${nf(o.pct,1)}%</b><small>${o.kG<.999?'несгораемая выплачена на '+nf(o.kG*100,0)+'%':'несгораемая полностью'}</small></div>`).join('');
- $('stress').innerHTML=[40,70,100,150,250].map(f=>{const p=launch(S,f).pct;return`<div style="background:${bg(p)}"><small>${f} млн</small><b>${nf(p,1)}%</b></div>`}).join('');
+ $('stress').innerHTML=[50,80,100,120,150].map(f=>{const p=launch(S,f).pct;return`<div style="background:${bg(p)}"><small>${f} млн</small><b>${nf(p,1)}%</b></div>`}).join('');
  $('kMop').textContent=tys(L.avg);$('kTop').textContent=tys(L.top);$('kRop').textContent=mln(L.rop);
  $('schemeHint').textContent=S.scheme==='max'?'Не оклад: если процент за период меньше несгораемой — доплачиваем до неё; если больше — платим только процент. Продаёт хорошо — несгораемая ничего не стоит.':'Фикс сверху к проценту при выполнении стандартов — по сути оклад.';
  $('pigHint').textContent=S.pig==='one'?'Отдел сделал план месяца — копилка открывается и делится поровну на подарки всем, кто доработал месяц. Не открылась — копится дальше.':S.pig==='dbl'?'Отдел сделал план месяца — копилка открывается и делится поровну на подарки всем, кто доработал месяц. Весь запуск сделал план — монеты месяца умножаются на '+nf(S.mult,1).replace(',0','')+'. Не открылась — копится дальше.':'Монеты менеджеров открывает план отдела, монеты с автооплат — план всего запуска. Не открылась — копится дальше.';
@@ -353,7 +354,7 @@ function upd(){
  req(L);three();gridTab();monTab(L);exTab(L);rvTab();peakTab();variants();save();
 }
 function req(L){
- const bad=[30,40,50].map(f=>launch(S,f)),good=[100,150,200,250].map(f=>launch(S,f)),teams=[6,8,30,40].flatMap(n=>[30,40,131.4,250].map(f=>launch(S,f,n)));
+ const bad=[30,40,50].map(f=>launch(S,f)),good=[100,150,200,250].map(f=>launch(S,f)),teams=[6,8,20,30,40].flatMap(n=>[30,40,S.F,250].map(f=>launch(S,f,n)));
  const w=a=>Math.max(...a.map(x=>x.worst)),lp=a=>Math.max(...a.map(x=>x.pct)),mg=a=>Math.min(...a.map(x=>x.minG));
  const m=L.months[2],g1=comm(S,m.pp,m.pp).tot,g2=comm(S,m.pp*1.2,m.pp).tot;
  const R=[
@@ -373,7 +374,7 @@ function three(){
  $('three').innerHTML=[l1,l2,l3].map(x=>`<li><span>${x}</span></li>`).join('');
 }
 function gridTab(){
- const Fs=[30,40,50,70,100,131.4,150,200,250],Ns=[6,8,12,17,24,30,40];
+ const Fs=[30,40,50,70,80,100,120,150,200],Ns=[6,8,12,16,20,24,30,40];
  $('grid').innerHTML=`<thead><tr><th>Февраль, человек</th>${Fs.map(f=>`<th>${nf(f,f%1?1:0)} млн</th>`).join('')}</tr></thead><tbody>`+
   Ns.map(n=>`<tr><td>${n}${n===S.mon[2].n?' (в модели)':''}</td>${Fs.map(f=>{const L=launch(S,f,n);return`<td style="background:${bg(L.worst)}">${nf(L.pct,1)}%<small>период до ${nf(L.worst,1)}%${L.minG<.999?' · несг. '+nf(L.minG*100,0)+'%':''}</small></td>`}).join('')}</tr>`).join('')+'</tbody>';
 }
@@ -398,7 +399,7 @@ function exTab(L){
  const P=person(1,1);$('olegNote').textContent=`Доход за весь запуск: менеджер с личным планом и планом отдела получит ${tys(P.p1+P.p2)} деньгами, из них ${nf(P.p2/(P.p1+P.p2)*100,0)}% в феврале. В прошлый раз полный менеджер получил 265–312 тыс. за запуск.`;
 }
 function rvTab(){
- const PR=planRev(S)/1e6,list=[30,40,50,70,100,Math.round(PR*10)/10,150,200,250].filter((v,i,a)=>a.indexOf(v)===i).sort((a,b)=>a-b);
+ const PR=planRev(S)/1e6,list=[30,40,50,70,80,Math.round(PR*10)/10,120,150,200,250].filter((v,i,a)=>a.indexOf(v)===i).sort((a,b)=>a-b);
  $('rv').innerHTML='<thead><tr><th>Выручка запуска</th><th>Отделу всего</th><th>% продаж отдела</th><th>Худший период</th><th>Копилки</th><th>Несгораемая выплачена</th><th>Менеджер в среднем, в месяц</th><th>Лучший в феврале</th></tr></thead><tbody>'+
   list.map(f=>{const L=launch(S,f),isP=Math.abs(f-PR)<.06;return`<tr${isP?' class="tot"':''}><td>${isP?'<b>'+nf(f,1)+' млн — план</b>':f+' млн'}</td><td>${mln(L.sum)}</td><td class="${L.pct>7.05?'bad':L.pct>=6?'wa':'ok'}"><b>${nf(L.pct,1)}%</b></td><td>${nf(L.worst,1)}%</td><td>${L.pig?tys(L.pig):'копятся'}</td><td>${L.minG<.999?nf(L.minG*100,0)+'%':'полностью'}</td><td>${tys(L.avg)}</td><td>${tys(L.top)}</td></tr>`}).join('')+'</tbody>';
 }
@@ -425,7 +426,7 @@ function report(){
  const L=launch(S),tx=[...$('three').querySelectorAll('li')].map(li=>li.innerText.trim());
  return['Мотивация отдела продаж — сводная модель запуска',
  `Выручка запуска ${mln(L.rev)} ₽, продажи через отдел ${mln(L.opRev)}. Отдел продаж: ${nf(L.pct,1)}% от продаж отдела = ${mln(L.sum)} (${nf(L.pctAll,1)}% от всей выручки); декабрь–январь ${nf(L.per[0].pct,1)}%, февраль ${nf(L.per[1].pct,1)}% (предохранитель ${nf(S.cap,1)}%).`,
- 'Стресс-тест: '+[40,70,100,150,250].map(f=>`${f} млн → ${nf(launch(S,f).pct,1)}%`).join(', ')+'.',
+ 'Стресс-тест: '+[50,80,100,120,150].map(f=>`${f} млн → ${nf(launch(S,f).pct,1)}%`).join(', ')+'.',
  'Команда: '+S.mon.map((m,i)=>`${MW[i]} ${m.n}`).join(', ')+`; автооплаты ${S.mon.map(m=>m.a+'%').join(' / ')}.`,'',
  'Статьи за запуск (% от продаж отдела):',...L.items.filter(i=>i[1]>0).map(i=>`• ${i[0]}: ${nf(i[1]/L.opRev*100,2)}% — ${tys(i[1])}`),'',
  `РОП: плавно ${nf(S.rop1,1)}% до 80% плана отдела → ${nf(S.rop2,1)}% при 90% → ${nf(S.rop3,1)}% от 100%, от денег через отдел продаж; декабрь–январь — один период. Менеджер в среднем ${tys(L.avg)} в месяц, лучший в феврале ${tys(L.top)}.`,'',
