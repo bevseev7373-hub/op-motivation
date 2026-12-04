@@ -188,6 +188,16 @@ textarea{width:100%;min-height:200px;margin-top:12px;font:14px/1.5 "Manrope",san
  <ol class="three" id="three"></ol>
 </section>
 
+<section class="card wide" id="decomp">
+ <h2>Варианты декомпозиции менеджеров</h2>
+ <p class="muted sm" style="margin-bottom:10px">Те же план, команда, РОП и несгораемая, что в настройках выше. Меняются только ставки менеджеров и копилка. «Сейчас» — то, что стоит в калькуляторе.</p>
+ <div class="seg" id="vdTabs" role="tablist"></div>
+ <div id="vdBody" style="margin-top:14px"></div>
+ <h3 style="margin-top:22px">Сравнение всех вариантов</h3>
+ <div class="scroll"><table id="vdCmp"></table></div>
+ <p class="muted sm" style="margin-top:8px">Отдел — % от продаж через отдел. Менеджер — деньги за весь запуск (декабрь–февраль), в месяц — за 2,5 месяца. Подарки — его доля копилки при плане отдела и запуска. Красным — выше 7%.</p>
+</section>
+
 <section class="card wide">
  <h2>Выручка × размер команды: доля отдела</h2>
  <p class="muted sm" style="margin-bottom:8px">Доля отдела от продаж через отдел: весь запуск и худший период при разной выручке запуска и разном числе менеджеров в феврале. Зелёный — до 6%, жёлтый — 6–7% (цель), красный — выше 7%.</p>
@@ -333,6 +343,7 @@ function sync(){Object.keys(RANGES).forEach(k=>{$(k).value=S[k];$('o_'+k).textCo
  [['scheme','scheme'],['mode','mode'],['pig','pig']].forEach(([id,k])=>$(id).querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.v===S[k])));mtable()}
 function upd(){
  const L=launch(S),PR=planRev(S)/1e6,q=1-S.bank/100;
+ vdRender();
  S.mon.forEach((m,i)=>{const D=m.p*(1-m.a/100);$('pd'+i).textContent=Math.round(D);$('pp'+i).textContent=nf(D/m.n,1);$('pm'+i).textContent=mln(D/m.n*S.chk*q)});
  $('fhint').textContent=`План запуска: ${nf(PR,1)} млн (${S.mon.reduce((a,m)=>a+m.p,0)} продаж × ${rub(S.chk)}). Сейчас ${nf(S.F/PR*100,0)}% плана.`;
  $('tot').textContent=nf(L.pct,1)+'%';const st=$('st'),c=stc(L.pct);st.className='st '+c;
@@ -389,6 +400,48 @@ function monTab(L){
 /* пример менеджера при плане запуска: x — доля личного плана, g: -1 без стандартов, 0 отдел не сделал, 1 отдел, 2 отдел и запуск */
 function person(x,g){const r=[0,1,2].map(i=>{const m=S.mon[i],D=m.p*(1-m.a/100),pp=D/m.n,d=pp*x,c=i===2?comm(S,d,pp).tot:0,cm=S.chk*(1-S.bank/100)*S.coin/100,sh=g>0?(D*cm+(g===2&&S.pig!=='one'?(S.pig==='dbl'?D*cm*(S.mult-1):(m.p-D)*cm):0))/m.n:0;return{d,pp,c,sh}});
  const c1=comm(S,r[0].d+r[1].d,r[0].pp+r[1].pp).tot,t1=g>=0?topUp(S,S.G1,c1):0,t2=g>=0?topUp(S,S.G2,r[2].c):0;return{r,t1,t2,p1:c1+t1,p2:r[2].c+t2,sh:r.reduce((a,b)=>a+b.sh,0)}}
+
+/* ---------- варианты декомпозиции ---------- */
+const VD=[{k:'cur',t:'Сейчас',d:null},
+ {k:'v1',t:'Вариант 1',s:'ставки −0,5%, копилка 0,5%',d:{ra:3.5,rb:4.5,rc:5.5,coin:.5}},
+ {k:'v2',t:'Вариант 2',s:'ставки −0,5%',d:{ra:3.5,rb:4.5,rc:5.5,coin:.25}},
+ {k:'v3',t:'Вариант 3',s:'ставки −1%, копилка 0,5%',d:{ra:3,rb:4,rc:5,coin:.5}}];
+let vdOn='cur';
+const vdP=v=>v.d?Object.assign(clone(S),v.d):clone(S);
+function vdPerson(P,x,F){const L=launch(P,F),M=L.months;
+ const pp=M.map(o=>o.pp),d=M.map(o=>o.pp*o.f*x);
+ const c1=comm(P,d[0]+d[1],pp[0]+pp[1]).tot,c2=comm(P,d[2],pp[2]).tot;
+ const g=M.reduce((a,o)=>a+o.pig/o.m.n,0),gF=M[2].pig/M[2].m.n;
+ return{all:Math.max(P.G1,c1)+Math.max(P.G2,c2),feb:Math.max(P.G2,c2),g,gF}}
+function vdCalc(v){const P=vdP(v),PR=planRev(P)/1e6,Fs=[30,50,PR*.8,PR,PR*1.2,PR*1.5,PR*2];
+ const Ls=Fs.map(F=>launch(P,F)),Lp=launch(P,PR);
+ const pe=[['Слабый, 50% плана',.5],['Средний — ровно план',1],['Сильный, +30%',1.3],['Звезда, +60%',1.6]].map(([t,x])=>[t,vdPerson(P,x,PR)]);
+ const avg=vdPerson(P,1,PR),avgLo=vdPerson(P,1,PR*.8),avgHi=vdPerson(P,1,PR*1.2);
+ return{P,PR,Fs,Ls,Lp,pe,avg,avgLo,avgHi}}
+const pc=x=>`<span class="${x>=7.05?'bad':''}">${nf(x,1)}%</span>`;
+const rates=P=>`${nf(P.ra,1)} / ${nf(P.rb,1)} / ${nf(P.rc,1)}%`;
+function vdRender(){
+ $('vdTabs').innerHTML=VD.map(v=>`<button role="tab" aria-selected="${v.k===vdOn}" class="${v.k===vdOn?'on':''}" data-v="${v.k}">${v.t}${v.s?' · '+v.s:''}</button>`).join('');
+ $('vdTabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{vdOn=b.dataset.v;vdRender()});
+ const R=VD.map(v=>Object.assign({v},vdCalc(v))),r=R.find(x=>x.v.k===vdOn),P=r.P;
+ $('vdBody').innerHTML=`<div class="kpis">
+  <div class="kpi"><small>Ставки менеджера · копилка</small><span class="num">${rates(P)} · ${nf(P.coin,2)}%</span></div>
+  <div class="kpi"><small>Отдел при плане ${nf(r.PR,0)} млн</small><span class="num">${pc(r.Lp.pct)} · ${mln(r.Lp.sum)}</span></div>
+  <div class="kpi"><small>Средний менеджер при плане</small><span class="num">${tys(r.avg.all)} · ${tys(r.avg.all/2.5)}/мес</span></div></div>
+ <div class="cols" style="gap:14px">
+ <div class="scroll"><table><thead><tr><th>Выручка запуска</th><th>Отдел</th><th>Средний за запуск</th><th>Копилка</th></tr></thead><tbody>${r.Fs.map((F,i)=>{const L=r.Ls[i],a=vdPerson(P,1,F);return`<tr${Math.abs(F-r.PR)<.01?' class="hl"':''}><td>${nf(F,0)} млн${Math.abs(F-r.PR)<.01?' — план':''}</td><td>${pc(L.pct)}</td><td>${tys(a.all)}</td><td>${L.pig>0?tys(L.pig):F>=r.PR-.01?'срезал предохранитель':'копится'}</td></tr>`}).join('')}</tbody></table></div>
+ <div class="scroll"><table><thead><tr><th>При плане</th><th>За запуск</th><th>В месяц</th><th>+ подарки</th></tr></thead><tbody>${r.pe.map(([t,a])=>`<tr${t.startsWith('Средний')?' class="hl"':''}><td>${t}</td><td>${tys(a.all)}</td><td>${tys(a.all/2.5)}</td><td>${tys(a.g)}</td></tr>`).join('')}<tr><td>Пришёл только на февраль</td><td>${tys(r.avg.feb)}</td><td>${tys(r.avg.feb)}</td><td>${tys(r.avg.gF)}</td></tr></tbody></table></div></div>
+ ${r.v.d?`<div class="btns" style="margin-top:12px"><button class="main" id="vdLoad">Загрузить ${r.v.t.toLowerCase()} в калькулятор</button></div>`:''}`;
+ if($('vdLoad'))$('vdLoad').onclick=()=>{Object.assign(S,r.v.d);vdOn='cur';sync();upd();toast(r.v.t+' загружен в калькулятор');$('decomp').scrollIntoView({behavior:'smooth'})};
+ const rows=[['Ставки менеджера',x=>rates(x.P)],['Копилка',x=>nf(x.P.coin,2)+'%'],
+  ['Отдел при −20% плана',x=>pc(x.Ls[2].pct)],['<b>Отдел при плане</b>',x=>'<b>'+pc(x.Lp.pct)+'</b>'],['Отдел при +20%',x=>pc(x.Ls[4].pct)],['Отдел при ×1,5 плана',x=>pc(x.Ls[5].pct)],['Отдел при ×2 плана',x=>pc(x.Ls[6].pct)],['Отдел при 30 млн',x=>pc(x.Ls[0].pct)],
+  ['Отдел при плане, ₽',x=>mln(x.Lp.sum)],['РОП при плане',x=>mln(x.Lp.rop)],['Копилка при плане',x=>tys(x.Lp.pig)],
+  ['<b>Средний за запуск</b>',x=>'<b>'+tys(x.avg.all)+'</b>'],['Средний в месяц',x=>tys(x.avg.all/2.5)],['Средний + подарки',x=>tys(x.avg.all+x.avg.g)],
+  ['Средний при −20% / +20%',x=>tys(x.avgLo.all)+' / '+tys(x.avgHi.all)],
+  ['Слабый, 50% плана',x=>tys(x.pe[0][1].all)],['Сильный, +30%',x=>tys(x.pe[2][1].all)],['Звезда, +60%',x=>tys(x.pe[3][1].all)],
+  ['Пришёл на февраль',x=>tys(x.avg.feb)],['Подарки на человека',x=>tys(x.avg.g)]];
+ $('vdCmp').innerHTML=`<thead><tr><th></th>${R.map(x=>`<th${x.v.k===vdOn?' class="hl"':''}>${x.v.t}${x.v.s?'<br><small class="muted">'+x.v.s+'</small>':''}</th>`).join('')}</tr></thead><tbody>${rows.map(([t,f])=>`<tr><td>${t}</td>${R.map(x=>`<td>${f(x)}</td>`).join('')}</tr>`).join('')}</tbody>`;
+}
 function exTab(L){
  const C=[['Не держит стандарты, 50% плана',.5,-1],['50% личного плана, стандарты держит',.5,0],['70% личного плана, отдел не сделал',.7,0],['Личный план и план отдела',1,1],['Личный, отдела и всего запуска',1,2],['+25% к личному плану, всё сделано',1.25,2],['+50% к личному плану, всё сделано',1.5,2]];
  let h=`<thead><tr><th>Исход</th><th>Декабрь–январь</th><th>Февраль</th><th>За запуск</th><th>В месяц</th></tr></thead><tbody>`;
